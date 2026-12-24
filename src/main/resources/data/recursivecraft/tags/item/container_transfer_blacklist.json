@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "ae2:speed_card", "required": false },
+    { "id": "ae2:capacity_card", "required": false },
+    { "id": "ae2:crafting_card", "required": false },
+    { "id": "ae2:redstone_card", "required": false },
+    { "id": "ae2:fuzzy_card", "required": false },
+    { "id": "ae2:inverter_card", "required": false },
+    { "id": "mekanism:upgrade_speed", "required": false },
+    { "id": "mekanism:upgrade_energy", "required": false },
+    { "id": "mekanism:upgrade_filter", "required": false },
+    { "id": "mekanism:upgrade_muffling", "required": false },
+    { "id": "mekanism:upgrade_chemical", "required": false },
+    { "id": "mekanism:upgrade_anchor", "required": false },
+    { "id": "mekanism:upgrade_stone_generator", "required": false },
+    "recursivecraft:silk_touch_card",
+    "recursivecraft:fortune_card",
+    "recursivecraft:energy_efficiency_card",
+    { "id": "recursivecraft:entity_simulation_card", "required": false }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "recursivecraft:block/manual_pattern_provider"
+    },
+    "facing=down": {
+      "model": "recursivecraft:block/manual_pattern_provider",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "recursivecraft:block/manual_pattern_provider",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "recursivecraft:block/manual_pattern_provider",
+      "x": 90,
+      "y": 90
+    },
+    "facing=south": {
+      "model": "recursivecraft:block/manual_pattern_provider",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "recursivecraft:block/manual_pattern_provider",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

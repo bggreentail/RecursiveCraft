@@ -1,0 +1,6 @@
+{
+  "parent": "recursivecraft:block/infected_cross",
+  "textures": {
+    "cross": "recursivecraft:block/infected_brown_mushroom"
+  }
+}

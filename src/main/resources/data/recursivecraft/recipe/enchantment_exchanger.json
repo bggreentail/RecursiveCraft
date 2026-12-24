@@ -1,0 +1,31 @@
+{
+  "category": "misc",
+  "result": {
+    "count": 1,
+    "id": "recursivecraft:enchantment_exchanger"
+  },
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:enchanting_table"
+    },
+    {
+      "item": "minecraft:anvil"
+    },
+    {
+      "item": "minecraft:experience_bottle"
+    },
+    {
+      "item": "ae2:calculation_processor"
+    },
+    {
+      "item": "recursivecraft:moss_cell_component_16k"
+    },
+    {
+      "item": "ae2:item_cell_housing"
+    },
+    {
+      "item": "minecraft:echo_shard"
+    }
+  ]
+}

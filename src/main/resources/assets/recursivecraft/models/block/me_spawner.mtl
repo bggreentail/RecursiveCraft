@@ -1,0 +1,40 @@
+# Original AE-inspired palette. Geometry and materials generated from Blender sources.
+newmtl machine_01
+Kd 1 1 1
+Ka 0 0 0
+map_Kd recursivecraft:block/ae_machines/machine_01
+
+newmtl machine_02
+Kd 1 1 1
+Ka 0 0 0
+map_Kd recursivecraft:block/ae_machines/machine_02
+
+newmtl machine_03
+Kd 1 1 1
+Ka 0 0 0
+map_Kd recursivecraft:block/ae_machines/machine_03
+
+newmtl machine_04
+Kd 1 1 1
+Ka 0 0 0
+map_Kd recursivecraft:block/ae_machines/machine_04
+
+newmtl machine_05
+Kd 1 1 1
+Ka 0 0 0
+map_Kd recursivecraft:block/ae_machines/machine_05
+
+newmtl machine_06
+Kd 1 1 1
+Ka 0 0 0
+map_Kd recursivecraft:block/ae_machines/machine_06
+
+newmtl machine_07
+Kd 1 1 1
+Ka 1 1 1
+map_Kd recursivecraft:block/ae_machines/machine_07
+
+newmtl machine_11
+Kd 1 1 1
+Ka 0 0 0
+map_Kd recursivecraft:block/ae_machines/machine_11

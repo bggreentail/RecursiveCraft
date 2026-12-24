@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:or",
+      "values": [
+        { "type": "neoforge:mod_loaded", "modid": "apothic_spawners" },
+        { "type": "neoforge:mod_loaded", "modid": "apotheosis" }
+      ]
+    }
+  ],
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        { "condition": "minecraft:survives_explosion" }
+      ],
+      "entries": [
+        { "type": "minecraft:item", "name": "recursivecraft:me_spawner" }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}

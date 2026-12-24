@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [" MC", "ISM", "SI "],
+  "key": {
+    "M": {"item": "recursivecraft:moss_crystal"},
+    "C": {"item": "minecraft:amethyst_shard"},
+    "I": {"item": "minecraft:iron_ingot"},
+    "S": {"item": "minecraft:stick"}
+  },
+  "result": {"id": "recursivecraft:mimetic_tool", "count": 1}
+}

@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "recursivecraft:moss_cell_component_1k"
+    },
+    {
+      "item": "recursivecraft:moss_cell_component_1k"
+    },
+    {
+      "item": "recursivecraft:moss_cell_component_1k"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "recursivecraft:moss_crystal"
+    },
+    {
+      "item": "minecraft:glass"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "recursivecraft:moss_cell_component_4k"
+  }
+}

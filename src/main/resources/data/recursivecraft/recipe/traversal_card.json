@@ -1,0 +1,25 @@
+{
+  "category": "misc",
+  "result": {
+    "id": "recursivecraft:traversal_card",
+    "count": 1
+  },
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:nether_star"
+    },
+    {
+      "item": "ae2:engineering_processor"
+    },
+    {
+      "item": "minecraft:echo_shard"
+    },
+    {
+      "item": "ae2:spatial_cell_component_128"
+    },
+    {
+      "item": "ae2:fluix_pearl"
+    }
+  ]
+}

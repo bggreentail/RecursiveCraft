@@ -1,0 +1,11 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "occultism"
+    }
+  ],
+  "type": "recursivecraft:pentacle_package",
+  "pentacle": "occultism:possess_foliot",
+  "bowls": 8
+}

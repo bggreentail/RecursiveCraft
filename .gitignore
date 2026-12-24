@@ -1,0 +1,73 @@
+### Gradle ###
+.gradle
+build/
+.toolchains/
+.reference/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/**/build/
+
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/**/out/
+
+.run/
+
+### Eclipse ###
+.apt_generated
+.classpath
+.eclipse/
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/**/bin/
+
+### VS Code ###
+.vscode/
+
+### Mac OS ###
+.DS_Store
+
+### Minecraft Modding ###
+run/
+!**/src/**/run/
+**/src/generated/**/.cache/
+repo/
+!**/src/**/repo/
+
+### Publish only production sources and build files. ###
+/*
+!/.gitignore
+!/.gitattributes
+!/TEMPLATE_LICENSE.txt
+!/build.gradle
+!/settings.gradle
+!/gradle.properties
+!/gradlew
+!/gradlew.bat
+!/gradle/
+/gradle/*
+!/gradle/wrapper/
+!/src/
+/src/*
+!/src/main/
+**/*.log
+**/*.tmp
+**/*.bak
+**/*.key
+**/*.pem
+**/.env*
+**/*.md
+**/*.mdx
+**/AGENTS*
+**/*conversation*
+**/*chat_history*
+!/README.md
+!/CHANGELOG.md
+!/src/main/resources/assets/recursivecraft/ae2guide/**/*.md

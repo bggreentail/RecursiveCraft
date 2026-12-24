@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "recursivecraft:block/moss_crystal_block"
+  }
+}

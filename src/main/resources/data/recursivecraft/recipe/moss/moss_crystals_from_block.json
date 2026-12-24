@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "recursivecraft:moss_crystal_block"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "recursivecraft:moss_crystal"
+  }
+}

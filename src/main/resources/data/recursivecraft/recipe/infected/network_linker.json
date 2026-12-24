@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "ae2:wireless_crafting_terminal"
+    },
+    {
+      "item": "recursivecraft:moss_fungal_sample"
+    }
+  ],
+  "result": {
+    "id": "recursivecraft:network_linker",
+    "count": 1
+  }
+}

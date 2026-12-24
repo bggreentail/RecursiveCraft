@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 3,
+  "layer": "compatibility",
+  "requiresMods": {
+    "create": "[6,7)"
+  },
+  "dictionary": [
+    {
+      "id": "tag:minecraft:item:create:casing",
+      "registry": "minecraft:item",
+      "tag": "create:casing",
+      "name": "机壳",
+      "aliases": [
+        "casing"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:block:create:casing",
+      "registry": "minecraft:block",
+      "tag": "create:casing",
+      "name": "机壳方块",
+      "aliases": [
+        "casing"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:create:create_ingots",
+      "registry": "minecraft:item",
+      "tag": "create:create_ingots",
+      "name": "机械动力锭类",
+      "aliases": [
+        "create_ingots"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:create:tracks",
+      "registry": "minecraft:item",
+      "tag": "create:tracks",
+      "name": "铁轨",
+      "aliases": [
+        "tracks"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:block:create:tracks",
+      "registry": "minecraft:block",
+      "tag": "create:tracks",
+      "name": "铁轨方块",
+      "aliases": [
+        "tracks"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:create:toolboxes",
+      "registry": "minecraft:item",
+      "tag": "create:toolboxes",
+      "name": "工具箱",
+      "aliases": [
+        "toolboxes"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:block:create:toolboxes",
+      "registry": "minecraft:block",
+      "tag": "create:toolboxes",
+      "name": "工具箱方块",
+      "aliases": [
+        "toolboxes"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:create:packages",
+      "registry": "minecraft:item",
+      "tag": "create:packages",
+      "name": "包裹",
+      "aliases": [
+        "packages"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:create:postboxes",
+      "registry": "minecraft:item",
+      "tag": "create:postboxes",
+      "name": "邮筒",
+      "aliases": [
+        "postboxes"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:block:create:postboxes",
+      "registry": "minecraft:block",
+      "tag": "create:postboxes",
+      "name": "邮筒方块",
+      "aliases": [
+        "postboxes"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:create:sandpaper",
+      "registry": "minecraft:item",
+      "tag": "create:sandpaper",
+      "name": "砂纸",
+      "aliases": [
+        "sandpaper"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:create:seats",
+      "registry": "minecraft:item",
+      "tag": "create:seats",
+      "name": "座椅",
+      "aliases": [
+        "seats"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:block:create:seats",
+      "registry": "minecraft:block",
+      "tag": "create:seats",
+      "name": "座椅方块",
+      "aliases": [
+        "seats"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:create:sleepers",
+      "registry": "minecraft:item",
+      "tag": "create:sleepers",
+      "name": "轨枕",
+      "aliases": [
+        "sleepers"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:block:create:windmill_sails",
+      "registry": "minecraft:block",
+      "tag": "create:windmill_sails",
+      "name": "风车帆方块",
+      "aliases": [
+        "windmill_sails"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:create:crushed_raw_materials",
+      "registry": "minecraft:item",
+      "tag": "create:crushed_raw_materials",
+      "name": "粉碎矿石类",
+      "aliases": [
+        "crushed_raw_materials"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:create:valve_handles",
+      "registry": "minecraft:item",
+      "tag": "create:valve_handles",
+      "name": "阀门把手",
+      "aliases": [
+        "valve_handles"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:block:create:valve_handles",
+      "registry": "minecraft:block",
+      "tag": "create:valve_handles",
+      "name": "阀门把手方块",
+      "aliases": [
+        "valve_handles"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:create:table_cloths",
+      "registry": "minecraft:item",
+      "tag": "create:table_cloths",
+      "name": "桌布",
+      "aliases": [
+        "table_cloths"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:block:create:table_cloths",
+      "registry": "minecraft:block",
+      "tag": "create:table_cloths",
+      "name": "桌布方块",
+      "aliases": [
+        "table_cloths"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    }
+  ]
+}

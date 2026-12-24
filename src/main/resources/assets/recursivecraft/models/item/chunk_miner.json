@@ -1,0 +1,7 @@
+{
+  "parent": "recursivecraft:block/chunk_miner",
+  "loader": "neoforge:obj",
+  "model": "recursivecraft:models/block/chunk_miner_item.obj",
+  "automatic_culling": false,
+  "emissive_ambient": true
+}

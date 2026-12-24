@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hostilenetworks"
+    }
+  ],
+  "category": "misc",
+  "result": {
+    "count": 1,
+    "id": "recursivecraft:self_iterating_sim_chamber"
+  },
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hostilenetworks:sim_chamber"
+    },
+    {
+      "item": "ae2:molecular_assembler"
+    },
+    {
+      "item": "ae2:calculation_processor"
+    },
+    {
+      "item": "recursivecraft:moss_storage_component_256k"
+    },
+    {
+      "item": "recursivecraft:moss_cell_component_64k"
+    },
+    {
+      "item": "ae2:dense_energy_cell"
+    }
+  ]
+}

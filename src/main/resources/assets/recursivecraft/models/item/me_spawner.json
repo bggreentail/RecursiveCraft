@@ -1,0 +1,7 @@
+{
+  "parent": "recursivecraft:block/me_spawner",
+  "loader": "neoforge:obj",
+  "model": "recursivecraft:models/block/me_spawner_item.obj",
+  "automatic_culling": false,
+  "emissive_ambient": true
+}

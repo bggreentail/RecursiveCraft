@@ -1,0 +1,89 @@
+newmtl beam
+Kd 1 1 1
+Ka 0 0 0
+d 1
+map_Kd recursivecraft:block/bees/beam
+
+newmtl black
+Kd 1 1 1
+Ka 0 0 0
+d 1
+map_Kd recursivecraft:block/bees/black
+
+newmtl blue
+Kd 1 1 1
+Ka 0 0 0
+d 1
+map_Kd recursivecraft:block/bees/blue
+
+newmtl cyan
+Kd 1 1 1
+Ka 0 0 0
+d 1
+map_Kd recursivecraft:block/bees/cyan
+
+newmtl dark
+Kd 1 1 1
+Ka 0 0 0
+d 1
+map_Kd recursivecraft:block/bees/dark
+
+newmtl edge
+Kd 1 1 1
+Ka 0 0 0
+d 1
+map_Kd recursivecraft:block/bees/edge
+
+newmtl glass
+Kd 1 1 1
+Ka 0 0 0
+d .18
+map_Kd recursivecraft:block/bees/glass
+
+newmtl green
+Kd 1 1 1
+Ka 0 0 0
+d 1
+map_Kd recursivecraft:block/bees/green
+
+newmtl honey
+Kd 1 1 1
+Ka 0 0 0
+d 1
+map_Kd recursivecraft:block/bees/honey
+
+newmtl metal
+Kd 1 1 1
+Ka 0 0 0
+d 1
+map_Kd recursivecraft:block/bees/metal
+
+newmtl oak
+Kd 1 1 1
+Ka 0 0 0
+d 1
+map_Kd recursivecraft:block/bees/oak
+
+newmtl purple
+Kd 1 1 1
+Ka 0 0 0
+d 1
+map_Kd recursivecraft:block/bees/purple
+
+newmtl red
+Kd 1 1 1
+Ka 0 0 0
+d 1
+map_Kd recursivecraft:block/bees/red
+
+newmtl wax
+Kd 1 1 1
+Ka 0 0 0
+d 1
+map_Kd recursivecraft:block/bees/wax
+
+newmtl wing
+Kd 1 1 1
+Ka 0 0 0
+d 1
+map_Kd recursivecraft:block/bees/wing

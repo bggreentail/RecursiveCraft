@@ -1,0 +1,17 @@
+{
+  "type": "mekanism:crushing",
+  "input": {
+    "item": "recursivecraft:moss_crystal",
+    "count": 1
+  },
+  "output": {
+    "id": "recursivecraft:moss_dust",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ]
+}

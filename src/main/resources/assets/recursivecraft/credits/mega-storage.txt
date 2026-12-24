@@ -1,0 +1,11 @@
+MEGA Cells / ME Greater Accumulation Cells
+Original project and asset authors: 62832 and the MEGA Cells contributors; underlying Applied Energistics 2 assets by its contributors.
+Source: https://github.com/62832/MEGACells
+Project: https://modrinth.com/mod/mega
+Installed source archive: megacells-4.11.0.jar, Minecraft 1.21.1.
+Original assets and these derivative recolored/animated assets: CC BY-NC-SA 3.0.
+License: https://creativecommons.org/licenses/by-nc-sa/3.0/
+
+Derived assets: Recursive Craft moss_cell_component_1m/4m/16m/64m/256m and moss_storage_component_1m/4m/16m/64m/256m textures.
+Changes: native pixel positions and alpha preserved; metal, core, housing and tier stripe palettes replaced by the Recursive Craft moss palette; highlight-only blink animation and transparent RGB padding added. The mounted-drive mega atlas is newly assembled using this palette and the existing AE drive geometry.
+These changes do not imply endorsement by the original authors.

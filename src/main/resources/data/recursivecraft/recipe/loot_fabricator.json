@@ -1,0 +1,37 @@
+{
+  "category": "misc",
+  "result": {
+    "count": 1,
+    "id": "recursivecraft:loot_fabricator"
+  },
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "recursivecraft:entity_scanner"
+    },
+    {
+      "item": "minecraft:ender_chest"
+    },
+    {
+      "item": "ae2:molecular_assembler"
+    },
+    {
+      "item": "ae2:formation_core"
+    },
+    {
+      "item": "ae2:formation_core"
+    },
+    {
+      "item": "ae2:dense_energy_cell"
+    },
+    {
+      "item": "ae2:dense_energy_cell"
+    },
+    {
+      "item": "ae2:engineering_processor"
+    },
+    {
+      "item": "recursivecraft:moss_storage_component_64k"
+    }
+  ]
+}

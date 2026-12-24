@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "recursivecraft:moss_io_bus"
+    }
+  ],
+  "result": {
+    "id": "recursivecraft:moss_interface",
+    "count": 1
+  }
+}

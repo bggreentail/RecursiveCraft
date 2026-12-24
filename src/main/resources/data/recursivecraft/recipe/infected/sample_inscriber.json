@@ -1,0 +1,13 @@
+{
+  "type": "ae2:inscriber",
+  "ingredients": {
+    "middle": {
+      "tag": "recursivecraft:infected_mushrooms"
+    }
+  },
+  "mode": "inscribe",
+  "result": {
+    "id": "recursivecraft:moss_fungal_sample",
+    "count": 1
+  }
+}

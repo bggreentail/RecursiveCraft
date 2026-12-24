@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "tools",
+  "key": {
+    "A": { "item": "ae2:annihilation_core" },
+    "C": { "item": "ae2:calculation_processor" },
+    "F": { "item": "ae2:formation_core" },
+    "Q": { "item": "ae2:quartz_glass" }
+  },
+  "pattern": [
+    "QFQ",
+    "ACA",
+    "QFQ"
+  ],
+  "result": {
+    "count": 1,
+    "id": "recursivecraft:projection_helper"
+  }
+}

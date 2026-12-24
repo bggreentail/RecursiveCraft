@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "recursivecraft:infected_red_mushroom"
+    },
+    {
+      "item": "recursivecraft:infected_brown_mushroom"
+    }
+  ],
+  "result": {
+    "id": "recursivecraft:infected_mushroom_stew",
+    "count": 1
+  }
+}

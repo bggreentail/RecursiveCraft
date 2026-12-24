@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "recursivecraft:structure_matrix"
+    }
+  ],
+  "result": {
+    "id": "recursivecraft:spatial_matrix",
+    "count": 1
+  }
+}

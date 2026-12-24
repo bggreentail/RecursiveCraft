@@ -1,0 +1,36 @@
+Tea-green recolors of Applied Energistics 2 textures
+
+Original artwork: (c) 2020 Ridanisaurus Rid; (c) 2013-2020 AlgorithmX2 et al.
+Source: https://github.com/AppliedEnergistics/Applied-Energistics-2
+Original authors: https://github.com/Ridanisaurus/
+License: Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported
+https://creativecommons.org/licenses/by-nc-sa/3.0/
+
+Recursive Craft modifications (2026-09-27): offline tea-green palette replacement.
+Original 16x16 dimensions, pixel positions, and alpha channels are preserved.
+These derivative textures remain under CC BY-NC-SA 3.0. No endorsement implied.
+
+Original texture -> derivative texture (relative to textures/):
+item/certus_quartz_crystal.png -> item/moss_crystal.png
+item/certus_quartz_dust.png -> item/moss_dust.png
+item/processing_pattern.png -> item/manual_pattern.png
+block/flawless_budding_quartz.png -> block/moss_mother_rock.png
+block/pattern_provider_alternate.png -> block/manual_provider_back.png
+block/pattern_provider_alternate_front.png -> block/manual_provider_front.png
+block/pattern_provider_alternate_arrow.png -> block/manual_provider_arrow.png
+block/pattern_provider.png -> block/manual_provider_particle.png
+item/certus_quartz_crystal_charged.png -> item/charged_moss_crystal.png
+block/quartz_block.png -> block/moss_crystal_block.png
+block/flawed_budding_quartz.png -> block/flawed_moss_mother_rock.png
+block/chipped_budding_quartz.png -> block/chipped_moss_mother_rock.png
+block/damaged_budding_quartz.png -> block/damaged_moss_mother_rock.png
+block/small_quartz_bud.png -> block/small_moss_bud.png
+block/medium_quartz_bud.png -> block/medium_moss_bud.png
+block/large_quartz_bud.png -> block/large_moss_bud.png
+block/quartz_cluster.png -> block/moss_cluster.png
+
+Reproducible source and processing:
+design_sources/ae2-moss/textures/ (unmodified original textures)
+design_sources/ae2-moss/manifest.json (source/output SHA-256 and validation)
+scripts/recolor_moss_assets.py (deterministic palette replacement)
+scripts/generate_moss_growth_resources.py (additional licensed growth textures/models/loot)

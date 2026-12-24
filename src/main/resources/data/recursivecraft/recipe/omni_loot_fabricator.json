@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hostilenetworks"
+    }
+  ],
+  "category": "misc",
+  "result": {
+    "count": 1,
+    "id": "recursivecraft:omni_loot_fabricator"
+  },
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hostilenetworks:loot_fabricator"
+    },
+    {
+      "item": "recursivecraft:loot_fabricator"
+    },
+    {
+      "item": "ae2:formation_core"
+    },
+    {
+      "item": "recursivecraft:moss_storage_component_256k"
+    },
+    {
+      "item": "recursivecraft:moss_cell_component_256k"
+    },
+    {
+      "item": "ae2:dense_energy_cell"
+    }
+  ]
+}

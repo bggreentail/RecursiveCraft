@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "recursivecraft:block/enchantment_exchanger" },
+    "facing=east": { "model": "recursivecraft:block/enchantment_exchanger", "y": 90 },
+    "facing=south": { "model": "recursivecraft:block/enchantment_exchanger", "y": 180 },
+    "facing=west": { "model": "recursivecraft:block/enchantment_exchanger", "y": 270 }
+  }
+}

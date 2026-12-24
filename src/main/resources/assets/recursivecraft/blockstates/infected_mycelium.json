@@ -1,0 +1,24 @@
+{
+  "variants": {
+    "snowy=false": [
+      {
+        "model": "recursivecraft:block/infected_mycelium"
+      },
+      {
+        "model": "recursivecraft:block/infected_mycelium",
+        "y": 90
+      },
+      {
+        "model": "recursivecraft:block/infected_mycelium",
+        "y": 180
+      },
+      {
+        "model": "recursivecraft:block/infected_mycelium",
+        "y": 270
+      }
+    ],
+    "snowy=true": {
+      "model": "recursivecraft:block/infected_grass_block_snow"
+    }
+  }
+}

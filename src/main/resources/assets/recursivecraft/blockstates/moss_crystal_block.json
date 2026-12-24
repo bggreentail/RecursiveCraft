@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": {
+      "model": "recursivecraft:block/moss_crystal_block"
+    }
+  },
+  "athena:loader": "athena:ctm",
+  "ctm_textures": {
+    "center": "recursivecraft:block/moss_crystal_block_center",
+    "empty": "recursivecraft:block/moss_crystal_block_empty",
+    "horizontal": "recursivecraft:block/moss_crystal_block_h",
+    "vertical": "recursivecraft:block/moss_crystal_block_v",
+    "particle": "recursivecraft:block/moss_crystal_block"
+  }
+}

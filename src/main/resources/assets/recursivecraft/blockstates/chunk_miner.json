@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "recursivecraft:block/chunk_miner" },
+    "facing=east": { "model": "recursivecraft:block/chunk_miner", "y": 90 },
+    "facing=south": { "model": "recursivecraft:block/chunk_miner", "y": 180 },
+    "facing=west": { "model": "recursivecraft:block/chunk_miner", "y": 270 }
+  }
+}

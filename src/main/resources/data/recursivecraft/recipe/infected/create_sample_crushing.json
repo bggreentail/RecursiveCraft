@@ -1,0 +1,21 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "recursivecraft:infected_mushrooms"
+    }
+  ],
+  "processing_time": 150,
+  "results": [
+    {
+      "id": "recursivecraft:moss_fungal_sample",
+      "count": 1
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

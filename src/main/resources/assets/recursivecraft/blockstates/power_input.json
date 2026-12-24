@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "recursivecraft:block/power_input"
+    }
+  }
+}

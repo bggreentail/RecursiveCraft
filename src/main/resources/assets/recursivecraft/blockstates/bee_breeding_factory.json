@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "recursivecraft:block/bee_breeding_factory" },
+    "facing=east": { "model": "recursivecraft:block/bee_breeding_factory", "y": 90 },
+    "facing=south": { "model": "recursivecraft:block/bee_breeding_factory", "y": 180 },
+    "facing=west": { "model": "recursivecraft:block/bee_breeding_factory", "y": 270 }
+  }
+}

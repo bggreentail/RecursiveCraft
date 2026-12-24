@@ -1,0 +1,7 @@
+{
+  "parent": "recursivecraft:block/loot_fabricator",
+  "loader": "neoforge:obj",
+  "model": "recursivecraft:models/block/loot_fabricator_item.obj",
+  "automatic_culling": false,
+  "emissive_ambient": true
+}

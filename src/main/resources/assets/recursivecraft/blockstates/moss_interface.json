@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "recursivecraft:block/moss_interface"
+    },
+    "facing=east": {
+      "model": "recursivecraft:block/moss_interface",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "recursivecraft:block/moss_interface",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "recursivecraft:block/moss_interface",
+      "y": 270
+    }
+  }
+}

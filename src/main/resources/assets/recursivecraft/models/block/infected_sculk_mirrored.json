@@ -1,0 +1,6 @@
+{
+  "parent": "recursivecraft:block/infected_cube_mirrored_all",
+  "textures": {
+    "all": "recursivecraft:block/infected_sculk"
+  }
+}

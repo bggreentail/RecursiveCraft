@@ -1,0 +1,8 @@
+{
+  "loader": "neoforge:obj",
+  "model": "recursivecraft:models/item/entity_scanner_body.obj",
+  "automatic_culling": false,
+  "ambientocclusion": false,
+  "emissive_ambient": true,
+  "render_type": "minecraft:cutout"
+}

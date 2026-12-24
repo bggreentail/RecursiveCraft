@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "berries=false": {
+      "model": "recursivecraft:block/infected_cave_vines_plant"
+    },
+    "berries=true": {
+      "model": "recursivecraft:block/infected_cave_vines_plant_lit"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "recursivecraft:infected_red_mushroom_block",
+    "recursivecraft:infected_brown_mushroom_block",
+    "recursivecraft:infected_mushroom_stem"
+  ]
+}

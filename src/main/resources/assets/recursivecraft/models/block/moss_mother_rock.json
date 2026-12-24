@@ -1,0 +1,52 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "down": "recursivecraft:block/moss_mother_rock",
+    "up": "recursivecraft:block/moss_mother_rock",
+    "north": "recursivecraft:block/moss_mother_rock",
+    "south": "recursivecraft:block/moss_mother_rock",
+    "west": "recursivecraft:block/moss_mother_rock",
+    "east": "recursivecraft:block/moss_mother_rock",
+    "particle": "recursivecraft:block/moss_mother_rock"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#down",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#up",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#north",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#south",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#west",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#east",
+          "cullface": "east"
+        }
+      }
+    }
+  ]
+}

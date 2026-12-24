@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 3,
+  "layer": "compatibility",
+  "requiresMods": {
+    "immersiveengineering": "[12,13)"
+  },
+  "dictionary": [
+    {
+      "id": "tag:minecraft:item:immersiveengineering:treated_wood",
+      "registry": "minecraft:item",
+      "tag": "immersiveengineering:treated_wood",
+      "name": "防腐木",
+      "aliases": [
+        "treated_wood"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:block:immersiveengineering:treated_wood",
+      "registry": "minecraft:block",
+      "tag": "immersiveengineering:treated_wood",
+      "name": "防腐木方块",
+      "aliases": [
+        "treated_wood"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:immersiveengineering:treated_wood_slab",
+      "registry": "minecraft:item",
+      "tag": "immersiveengineering:treated_wood_slab",
+      "name": "防腐木台阶",
+      "aliases": [
+        "treated_wood_slab"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:block:immersiveengineering:treated_wood_slab",
+      "registry": "minecraft:block",
+      "tag": "immersiveengineering:treated_wood_slab",
+      "name": "防腐木台阶方块",
+      "aliases": [
+        "treated_wood_slab"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:immersiveengineering:tools/hammers",
+      "registry": "minecraft:item",
+      "tag": "immersiveengineering:tools/hammers",
+      "name": "工程锤",
+      "aliases": [
+        "hammers"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:immersiveengineering:tools/wirecutters",
+      "registry": "minecraft:item",
+      "tag": "immersiveengineering:tools/wirecutters",
+      "name": "钢丝钳",
+      "aliases": [
+        "wirecutters"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:immersiveengineering:tools/screwdrivers",
+      "registry": "minecraft:item",
+      "tag": "immersiveengineering:tools/screwdrivers",
+      "name": "螺丝刀",
+      "aliases": [
+        "screwdrivers"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:immersiveengineering:circuits/pcb",
+      "registry": "minecraft:item",
+      "tag": "immersiveengineering:circuits/pcb",
+      "name": "印刷电路板",
+      "aliases": [
+        "pcb"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:immersiveengineering:circuits/logic",
+      "registry": "minecraft:item",
+      "tag": "immersiveengineering:circuits/logic",
+      "name": "逻辑电路",
+      "aliases": [
+        "logic"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:immersiveengineering:circuits/solder",
+      "registry": "minecraft:item",
+      "tag": "immersiveengineering:circuits/solder",
+      "name": "焊接材料",
+      "aliases": [
+        "solder"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:immersiveengineering:blocks/copper",
+      "registry": "minecraft:item",
+      "tag": "immersiveengineering:blocks/copper",
+      "name": "铜方块类",
+      "aliases": [
+        "copper"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:block:immersiveengineering:blocks/copper",
+      "registry": "minecraft:block",
+      "tag": "immersiveengineering:blocks/copper",
+      "name": "铜方块类方块",
+      "aliases": [
+        "copper"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:immersiveengineering:scaffoldings/steel",
+      "registry": "minecraft:item",
+      "tag": "immersiveengineering:scaffoldings/steel",
+      "name": "钢脚手架",
+      "aliases": [
+        "steel"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:block:immersiveengineering:scaffoldings/steel",
+      "registry": "minecraft:block",
+      "tag": "immersiveengineering:scaffoldings/steel",
+      "name": "钢脚手架方块",
+      "aliases": [
+        "steel"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:immersiveengineering:scaffoldings/aluminum",
+      "registry": "minecraft:item",
+      "tag": "immersiveengineering:scaffoldings/aluminum",
+      "name": "铝脚手架",
+      "aliases": [
+        "aluminum"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:block:immersiveengineering:scaffoldings/aluminum",
+      "registry": "minecraft:block",
+      "tag": "immersiveengineering:scaffoldings/aluminum",
+      "name": "铝脚手架方块",
+      "aliases": [
+        "aluminum"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    }
+  ]
+}

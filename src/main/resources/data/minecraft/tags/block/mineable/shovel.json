@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "recursivecraft:infected_mycelium",
+    "recursivecraft:infected_mycelium_light",
+    "recursivecraft:infected_mycelium_medium",
+    "recursivecraft:infected_mycelium_heavy"
+  ]
+}

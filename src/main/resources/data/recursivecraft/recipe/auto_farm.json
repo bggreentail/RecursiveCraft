@@ -1,0 +1,37 @@
+{
+  "category": "misc",
+  "result": {
+    "id": "recursivecraft:auto_farm",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "item": "minecraft:iron_hoe"
+    },
+    {
+      "item": "ae2:annihilation_core"
+    },
+    {
+      "item": "minecraft:iron_hoe"
+    },
+    {
+      "item": "ae2:formation_core"
+    },
+    {
+      "item": "recursivecraft:moss_storage_component_4k"
+    },
+    {
+      "item": "ae2:formation_core"
+    },
+    {
+      "item": "minecraft:iron_hoe"
+    },
+    {
+      "item": "ae2:annihilation_core"
+    },
+    {
+      "item": "minecraft:iron_hoe"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless"
+}

@@ -1,0 +1,9 @@
+{
+  "type": "recursivecraft:infected_meteorite",
+  "biomes": [
+    "recursivecraft:infected_mushroom_fields"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

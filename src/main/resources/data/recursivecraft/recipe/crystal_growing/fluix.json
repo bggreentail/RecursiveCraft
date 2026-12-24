@@ -1,0 +1,19 @@
+{
+  "type": "recursivecraft:crystal_growing",
+  "seed": {
+    "item": "ae2:fluix_crystal"
+  },
+  "result": {
+    "id": "ae2:fluix_crystal",
+    "count": 2
+  },
+  "substrate": [
+    {
+      "item": "ae2:fluix_block"
+    },
+    {
+      "item": "minecraft:water_bucket"
+    }
+  ],
+  "display_block": "ae2:quartz_cluster"
+}

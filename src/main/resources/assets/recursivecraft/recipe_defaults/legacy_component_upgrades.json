@@ -1,0 +1,1187 @@
+{
+  "recursivecraft:virtual_mimetic_upgrade/chain_four": {
+    "materials": [
+      {
+        "ingredient": {
+          "item": "minecraft:dragon_breath"
+        },
+        "count": 1,
+        "slot": 0
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:netherite_block"
+        },
+        "count": 1,
+        "slot": 1
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:dragon_breath"
+        },
+        "count": 1,
+        "slot": 2
+      },
+      {
+        "ingredient": {
+          "item": "recursivecraft:moss_cell_component_256k"
+        },
+        "count": 1,
+        "slot": 3
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:nether_star"
+        },
+        "count": 1,
+        "slot": 4
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:redstone_block"
+        },
+        "count": 1,
+        "slot": 5
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:dragon_breath"
+        },
+        "count": 1,
+        "slot": 6
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:netherite_block"
+        },
+        "count": 1,
+        "slot": 7
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:dragon_breath"
+        },
+        "count": 1,
+        "slot": 8
+      }
+    ]
+  },
+  "recursivecraft:virtual_mimetic_upgrade/chain_one": {
+    "materials": [
+      {
+        "ingredient": {
+          "item": "minecraft:diamond_sword"
+        },
+        "count": 1,
+        "slot": 0
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:amethyst_shard"
+        },
+        "count": 1,
+        "slot": 1
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:diamond_sword"
+        },
+        "count": 1,
+        "slot": 2
+      },
+      {
+        "ingredient": {
+          "item": "recursivecraft:moss_cell_component_4k"
+        },
+        "count": 1,
+        "slot": 3
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:dispenser"
+        },
+        "count": 1,
+        "slot": 4
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:redstone_block"
+        },
+        "count": 1,
+        "slot": 5
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:diamond_sword"
+        },
+        "count": 1,
+        "slot": 6
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:amethyst_shard"
+        },
+        "count": 1,
+        "slot": 7
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:diamond_sword"
+        },
+        "count": 1,
+        "slot": 8
+      }
+    ]
+  },
+  "recursivecraft:virtual_mimetic_upgrade/chain_two": {
+    "materials": [
+      {
+        "ingredient": {
+          "item": "minecraft:netherite_sword"
+        },
+        "count": 1,
+        "slot": 0
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:echo_shard"
+        },
+        "count": 1,
+        "slot": 1
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:netherite_sword"
+        },
+        "count": 1,
+        "slot": 2
+      },
+      {
+        "ingredient": {
+          "item": "recursivecraft:moss_cell_component_16k"
+        },
+        "count": 1,
+        "slot": 3
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:dispenser"
+        },
+        "count": 1,
+        "slot": 4
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:redstone_block"
+        },
+        "count": 1,
+        "slot": 5
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:netherite_sword"
+        },
+        "count": 1,
+        "slot": 6
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:echo_shard"
+        },
+        "count": 1,
+        "slot": 7
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:netherite_sword"
+        },
+        "count": 1,
+        "slot": 8
+      }
+    ]
+  },
+  "recursivecraft:virtual_mimetic_upgrade/chain_three": {
+    "materials": [
+      {
+        "ingredient": {
+          "item": "minecraft:end_crystal"
+        },
+        "count": 1,
+        "slot": 0
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:nether_star"
+        },
+        "count": 1,
+        "slot": 1
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:end_crystal"
+        },
+        "count": 1,
+        "slot": 2
+      },
+      {
+        "ingredient": {
+          "item": "recursivecraft:moss_cell_component_64k"
+        },
+        "count": 1,
+        "slot": 3
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:dispenser"
+        },
+        "count": 1,
+        "slot": 4
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:redstone_block"
+        },
+        "count": 1,
+        "slot": 5
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:end_crystal"
+        },
+        "count": 1,
+        "slot": 6
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:nether_star"
+        },
+        "count": 1,
+        "slot": 7
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:end_crystal"
+        },
+        "count": 1,
+        "slot": 8
+      }
+    ]
+  },
+  "recursivecraft:virtual_mimetic_upgrade/preservation": {
+    "materials": [
+      {
+        "ingredient": {
+          "item": "minecraft:netherite_block"
+        },
+        "count": 1,
+        "slot": 0
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:nether_star"
+        },
+        "count": 1,
+        "slot": 1
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:netherite_block"
+        },
+        "count": 1,
+        "slot": 2
+      },
+      {
+        "ingredient": {
+          "item": "ae2:item_cell_housing"
+        },
+        "count": 1,
+        "slot": 3
+      },
+      {
+        "ingredient": {
+          "item": "recursivecraft:moss_cell_component_256k"
+        },
+        "count": 1,
+        "slot": 4
+      }
+    ]
+  },
+  "recursivecraft:virtual_mimetic_upgrade/growth": {
+    "materials": [
+      {
+        "ingredient": {
+          "item": "minecraft:barrel"
+        },
+        "count": 1,
+        "slot": 1
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:chest"
+        },
+        "count": 1,
+        "slot": 4
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:copper_block"
+        },
+        "count": 1,
+        "slot": 7
+      },
+      {
+        "ingredient": {
+          "item": "recursivecraft:moss_cell_component_1k"
+        },
+        "count": 1,
+        "slot": 0
+      }
+    ]
+  },
+  "recursivecraft:virtual_mimetic_upgrade/care": {
+    "materials": [
+      {
+        "ingredient": {
+          "item": "minecraft:dragon_breath"
+        },
+        "count": 1,
+        "slot": 0
+      },
+      {
+        "ingredient": {
+          "item": "recursivecraft:moss_cell_component_64k"
+        },
+        "count": 1,
+        "slot": 1
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:dragon_breath"
+        },
+        "count": 1,
+        "slot": 2
+      },
+      {
+        "ingredient": {
+          "item": "recursivecraft:moss_crystal"
+        },
+        "count": 1,
+        "slot": 3
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:nether_star"
+        },
+        "count": 1,
+        "slot": 4
+      },
+      {
+        "ingredient": {
+          "item": "recursivecraft:moss_crystal"
+        },
+        "count": 1,
+        "slot": 5
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:dragon_breath"
+        },
+        "count": 1,
+        "slot": 6
+      },
+      {
+        "ingredient": {
+          "item": "recursivecraft:moss_crystal"
+        },
+        "count": 1,
+        "slot": 7
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:dragon_breath"
+        },
+        "count": 1,
+        "slot": 8
+      }
+    ]
+  },
+  "recursivecraft:virtual_mimetic_upgrade/synthesis": {
+    "materials": [
+      {
+        "ingredient": {
+          "item": "recursivecraft:moss_cell_component_64k"
+        },
+        "count": 1,
+        "slot": 0
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:netherite_pickaxe"
+        },
+        "count": 1,
+        "slot": 1
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:netherite_upgrade_smithing_template"
+        },
+        "count": 1,
+        "slot": 2
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:netherite_axe"
+        },
+        "count": 1,
+        "slot": 3
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:netherite_sword"
+        },
+        "count": 1,
+        "slot": 4
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:netherite_shovel"
+        },
+        "count": 1,
+        "slot": 5
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:netherite_upgrade_smithing_template"
+        },
+        "count": 1,
+        "slot": 6
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:netherite_hoe"
+        },
+        "count": 1,
+        "slot": 7
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:netherite_upgrade_smithing_template"
+        },
+        "count": 1,
+        "slot": 8
+      }
+    ]
+  },
+  "recursivecraft:virtual_upgrade/acceleration": {
+    "materials": [
+      {
+        "ingredient": {
+          "item": "minecraft:redstone_block"
+        },
+        "count": 1,
+        "slot": 0
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:amethyst_shard"
+        },
+        "count": 1,
+        "slot": 1
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:diamond_block"
+        },
+        "count": 1,
+        "slot": 2
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:amethyst_shard"
+        },
+        "count": 1,
+        "slot": 3
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:clock"
+        },
+        "count": 1,
+        "slot": 4
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:amethyst_shard"
+        },
+        "count": 1,
+        "slot": 5
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:gold_block"
+        },
+        "count": 1,
+        "slot": 6
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:amethyst_shard"
+        },
+        "count": 1,
+        "slot": 7
+      },
+      {
+        "ingredient": {
+          "item": "recursivecraft:moss_cell_component_4k"
+        },
+        "count": 1,
+        "slot": 8
+      }
+    ]
+  },
+  "recursivecraft:virtual_upgrade/tools": {
+    "materials": [
+      {
+        "ingredient": {
+          "item": "minecraft:leather"
+        },
+        "count": 1,
+        "slot": 0
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:leather"
+        },
+        "count": 1,
+        "slot": 1
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:leather"
+        },
+        "count": 1,
+        "slot": 2
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:leather"
+        },
+        "count": 1,
+        "slot": 3
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:chest"
+        },
+        "count": 1,
+        "slot": 4
+      },
+      {
+        "ingredient": {
+          "item": "recursivecraft:moss_storage_component_1k"
+        },
+        "count": 1,
+        "slot": 5
+      },
+      {
+        "ingredient": {
+          "item": "ae2:logic_processor"
+        },
+        "count": 1,
+        "slot": 6
+      }
+    ]
+  },
+  "recursivecraft:virtual_upgrade/detector": {
+    "materials": [
+      {
+        "ingredient": {
+          "item": "ae2:level_emitter"
+        },
+        "count": 1,
+        "slot": 4
+      },
+      {
+        "ingredient": {
+          "item": "ae2:view_cell"
+        },
+        "count": 1,
+        "slot": 0
+      },
+      {
+        "ingredient": {
+          "item": "recursivecraft:moss_cell_component_4k"
+        },
+        "count": 1,
+        "slot": 1
+      },
+      {
+        "ingredient": {
+          "item": "ae2:logic_processor"
+        },
+        "count": 1,
+        "slot": 2
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:comparator"
+        },
+        "count": 1,
+        "slot": 3
+      },
+      {
+        "ingredient": {
+          "item": "ae2:quartz_glass"
+        },
+        "count": 1,
+        "slot": 5
+      }
+    ]
+  },
+  "recursivecraft:virtual_upgrade/lighting": {
+    "materials": [
+      {
+        "ingredient": {
+          "item": "minecraft:daylight_detector"
+        },
+        "count": 1,
+        "slot": 1
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:daylight_detector"
+        },
+        "count": 1,
+        "slot": 3
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:lantern"
+        },
+        "count": 1,
+        "slot": 4
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:daylight_detector"
+        },
+        "count": 1,
+        "slot": 5
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:daylight_detector"
+        },
+        "count": 1,
+        "slot": 7
+      },
+      {
+        "ingredient": {
+          "item": "recursivecraft:moss_cell_component_1k"
+        },
+        "count": 1,
+        "slot": 0
+      }
+    ]
+  },
+  "recursivecraft:virtual_upgrade/feeding": {
+    "materials": [
+      {
+        "ingredient": {
+          "item": "minecraft:piston"
+        },
+        "count": 1,
+        "slot": 1
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:piston"
+        },
+        "count": 1,
+        "slot": 3
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:golden_apple"
+        },
+        "count": 1,
+        "slot": 4
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:piston"
+        },
+        "count": 1,
+        "slot": 5
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:piston"
+        },
+        "count": 1,
+        "slot": 7
+      },
+      {
+        "ingredient": {
+          "item": "recursivecraft:moss_cell_component_1k"
+        },
+        "count": 1,
+        "slot": 0
+      }
+    ]
+  },
+  "recursivecraft:virtual_upgrade/magnet": {
+    "materials": [
+      {
+        "ingredient": {
+          "item": "minecraft:ender_pearl"
+        },
+        "count": 1,
+        "slot": 0
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:compass"
+        },
+        "count": 1,
+        "slot": 1
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:ender_pearl"
+        },
+        "count": 1,
+        "slot": 2
+      },
+      {
+        "ingredient": {
+          "item": "ae2:annihilation_core"
+        },
+        "count": 1,
+        "slot": 3
+      },
+      {
+        "ingredient": {
+          "item": "ae2:logic_processor"
+        },
+        "count": 1,
+        "slot": 4
+      },
+      {
+        "ingredient": {
+          "item": "ae2:annihilation_core"
+        },
+        "count": 1,
+        "slot": 5
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:ender_pearl"
+        },
+        "count": 1,
+        "slot": 6
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:ender_pearl"
+        },
+        "count": 1,
+        "slot": 8
+      },
+      {
+        "ingredient": {
+          "item": "recursivecraft:moss_cell_component_4k"
+        },
+        "count": 1,
+        "slot": 7
+      }
+    ]
+  },
+  "recursivecraft:virtual_upgrade/smelting": {
+    "materials": [
+      {
+        "ingredient": {
+          "item": "minecraft:blast_furnace"
+        },
+        "count": 1,
+        "slot": 1
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:furnace"
+        },
+        "count": 1,
+        "slot": 4
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:smoker"
+        },
+        "count": 1,
+        "slot": 7
+      },
+      {
+        "ingredient": {
+          "item": "recursivecraft:moss_cell_component_4k"
+        },
+        "count": 1,
+        "slot": 0
+      }
+    ]
+  },
+  "recursivecraft:virtual_upgrade/experience": {
+    "materials": [
+      {
+        "ingredient": {
+          "item": "minecraft:amethyst_shard"
+        },
+        "count": 1,
+        "slot": 1
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:experience_bottle"
+        },
+        "count": 1,
+        "slot": 4
+      },
+      {
+        "ingredient": {
+          "item": "ae2:calculation_processor"
+        },
+        "count": 1,
+        "slot": 7
+      },
+      {
+        "ingredient": {
+          "item": "recursivecraft:moss_cell_component_4k"
+        },
+        "count": 1,
+        "slot": 0
+      }
+    ]
+  },
+  "recursivecraft:virtual_upgrade/fluid": {
+    "materials": [
+      {
+        "ingredient": {
+          "item": "minecraft:cauldron"
+        },
+        "count": 1,
+        "slot": 1
+      },
+      {
+        "ingredient": {
+          "item": "minecraft:bucket"
+        },
+        "count": 1,
+        "slot": 4
+      },
+      {
+        "ingredient": {
+          "item": "ae2:logic_processor"
+        },
+        "count": 1,
+        "slot": 7
+      },
+      {
+        "ingredient": {
+          "item": "ae2:fluid_cell_housing"
+        },
+        "count": 1,
+        "slot": 0
+      },
+      {
+        "ingredient": {
+          "item": "recursivecraft:moss_cell_component_4k"
+        },
+        "count": 1,
+        "slot": 2
+      }
+    ]
+  },
+  "recursivecraft:speed_card": {
+    "category": "misc",
+    "result": {
+      "id": "recursivecraft:speed_card",
+      "count": 1
+    },
+    "type": "minecraft:crafting_shapeless",
+    "ingredients": [
+      {
+        "item": "minecraft:lapis_lazuli"
+      },
+      {
+        "item": "recursivecraft:moss_cell_component_1k"
+      },
+      {
+        "item": "minecraft:lapis_lazuli"
+      },
+      {
+        "item": "minecraft:diamond"
+      },
+      {
+        "item": "ae2:advanced_card"
+      },
+      {
+        "item": "minecraft:diamond"
+      },
+      {
+        "item": "minecraft:lapis_lazuli"
+      },
+      {
+        "item": "minecraft:diamond"
+      },
+      {
+        "item": "minecraft:lapis_lazuli"
+      }
+    ]
+  },
+  "recursivecraft:speed_card_2": {
+    "category": "misc",
+    "result": {
+      "id": "recursivecraft:speed_card_2",
+      "count": 1
+    },
+    "type": "minecraft:crafting_shapeless",
+    "ingredients": [
+      {
+        "item": "recursivecraft:speed_card"
+      },
+      {
+        "item": "recursivecraft:speed_card"
+      },
+      {
+        "item": "recursivecraft:speed_card"
+      },
+      {
+        "item": "recursivecraft:speed_card"
+      },
+      {
+        "item": "recursivecraft:moss_cell_component_4k"
+      },
+      {
+        "item": "minecraft:comparator"
+      },
+      {
+        "item": "minecraft:repeater"
+      },
+      {
+        "item": "minecraft:redstone_block"
+      },
+      {
+        "item": "ae2:calculation_processor"
+      }
+    ]
+  },
+  "recursivecraft:fortune_card_2": {
+    "category": "misc",
+    "result": {
+      "id": "recursivecraft:fortune_card_2",
+      "count": 1
+    },
+    "type": "minecraft:crafting_shapeless",
+    "ingredients": [
+      {
+        "item": "recursivecraft:fortune_card"
+      },
+      {
+        "item": "recursivecraft:fortune_card"
+      },
+      {
+        "item": "recursivecraft:fortune_card"
+      },
+      {
+        "item": "recursivecraft:fortune_card"
+      },
+      {
+        "item": "recursivecraft:moss_cell_component_4k"
+      },
+      {
+        "item": "minecraft:comparator"
+      },
+      {
+        "item": "minecraft:repeater"
+      },
+      {
+        "item": "minecraft:redstone_block"
+      },
+      {
+        "item": "ae2:calculation_processor"
+      }
+    ]
+  },
+  "recursivecraft:speed_card_3": {
+    "category": "misc",
+    "result": {
+      "id": "recursivecraft:speed_card_3",
+      "count": 1
+    },
+    "type": "minecraft:crafting_shapeless",
+    "ingredients": [
+      {
+        "item": "recursivecraft:speed_card_2"
+      },
+      {
+        "item": "recursivecraft:speed_card_2"
+      },
+      {
+        "item": "recursivecraft:speed_card_2"
+      },
+      {
+        "item": "recursivecraft:speed_card_2"
+      },
+      {
+        "item": "recursivecraft:moss_cell_component_16k"
+      },
+      {
+        "item": "minecraft:netherite_scrap"
+      },
+      {
+        "item": "minecraft:netherite_scrap"
+      },
+      {
+        "item": "minecraft:netherite_ingot"
+      },
+      {
+        "item": "ae2:item_cell_housing"
+      }
+    ]
+  },
+  "recursivecraft:fortune_card_3": {
+    "category": "misc",
+    "result": {
+      "id": "recursivecraft:fortune_card_3",
+      "count": 1
+    },
+    "type": "minecraft:crafting_shapeless",
+    "ingredients": [
+      {
+        "item": "recursivecraft:fortune_card_2"
+      },
+      {
+        "item": "recursivecraft:fortune_card_2"
+      },
+      {
+        "item": "recursivecraft:fortune_card_2"
+      },
+      {
+        "item": "recursivecraft:fortune_card_2"
+      },
+      {
+        "item": "recursivecraft:moss_cell_component_16k"
+      },
+      {
+        "item": "minecraft:netherite_scrap"
+      },
+      {
+        "item": "minecraft:netherite_scrap"
+      },
+      {
+        "item": "minecraft:netherite_ingot"
+      },
+      {
+        "item": "ae2:item_cell_housing"
+      }
+    ]
+  },
+  "recursivecraft:speed_card_4": {
+    "category": "misc",
+    "result": {
+      "id": "recursivecraft:speed_card_4",
+      "count": 1
+    },
+    "type": "minecraft:crafting_shapeless",
+    "ingredients": [
+      {
+        "item": "recursivecraft:speed_card_3"
+      },
+      {
+        "item": "recursivecraft:speed_card_3"
+      },
+      {
+        "item": "recursivecraft:speed_card_3"
+      },
+      {
+        "item": "recursivecraft:speed_card_3"
+      },
+      {
+        "item": "recursivecraft:moss_cell_component_64k"
+      },
+      {
+        "item": "minecraft:echo_shard"
+      },
+      {
+        "item": "minecraft:sculk_catalyst"
+      },
+      {
+        "item": "minecraft:nether_star"
+      },
+      {
+        "item": "ae2:item_cell_housing"
+      }
+    ]
+  },
+  "recursivecraft:fortune_card_4": {
+    "category": "misc",
+    "result": {
+      "id": "recursivecraft:fortune_card_4",
+      "count": 1
+    },
+    "type": "minecraft:crafting_shapeless",
+    "ingredients": [
+      {
+        "item": "recursivecraft:fortune_card_3"
+      },
+      {
+        "item": "recursivecraft:fortune_card_3"
+      },
+      {
+        "item": "recursivecraft:fortune_card_3"
+      },
+      {
+        "item": "recursivecraft:fortune_card_3"
+      },
+      {
+        "item": "recursivecraft:moss_cell_component_64k"
+      },
+      {
+        "item": "minecraft:echo_shard"
+      },
+      {
+        "item": "minecraft:sculk_catalyst"
+      },
+      {
+        "item": "minecraft:nether_star"
+      },
+      {
+        "item": "ae2:item_cell_housing"
+      }
+    ]
+  },
+  "recursivecraft:traversal_card": {
+    "category": "misc",
+    "result": {
+      "id": "recursivecraft:traversal_card",
+      "count": 1
+    },
+    "type": "minecraft:crafting_shapeless",
+    "ingredients": [
+      {
+        "item": "minecraft:nether_star"
+      },
+      {
+        "item": "ae2:engineering_processor"
+      },
+      {
+        "item": "minecraft:echo_shard"
+      },
+      {
+        "item": "ae2:spatial_cell_component_128"
+      },
+      {
+        "item": "recursivecraft:moss_cell_component_64k"
+      }
+    ]
+  }
+}

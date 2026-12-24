@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": { "item": "ae2:advanced_card" },
+    "F": { "item": "ae2:fluix_crystal" },
+    "R": { "item": "minecraft:redstone" }
+  },
+  "pattern": [
+    "RFR",
+    "FAF",
+    "RFR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "recursivecraft:energy_efficiency_card"
+  }
+}

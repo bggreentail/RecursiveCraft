@@ -1,0 +1,22 @@
+{
+  "type": "enderio:sag_milling",
+  "bonus": "none",
+  "energy": 2400,
+  "input": {
+    "tag": "recursivecraft:infected_mushrooms"
+  },
+  "outputs": [
+    {
+      "item": {
+        "id": "recursivecraft:moss_fungal_sample",
+        "count": 1
+      }
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "enderio"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "recursivecraft:block/villager_trade_station",
+  "loader": "neoforge:obj",
+  "model": "recursivecraft:models/block/villager_trade_station_item.obj",
+  "automatic_culling": false,
+  "emissive_ambient": true
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "recursivecraft:block/infected_cube_bottom_top",
+  "textures": {
+    "bottom": "minecraft:block/dirt",
+    "side": "recursivecraft:block/infected_mycelium_side",
+    "top": "recursivecraft:block/infected_mycelium_top"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "recursivecraft:block/self_iterating_sim_chamber" },
+    "facing=east": { "model": "recursivecraft:block/self_iterating_sim_chamber", "y": 90 },
+    "facing=south": { "model": "recursivecraft:block/self_iterating_sim_chamber", "y": 180 },
+    "facing=west": { "model": "recursivecraft:block/self_iterating_sim_chamber", "y": 270 }
+  }
+}

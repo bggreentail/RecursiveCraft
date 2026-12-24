@@ -1,0 +1,17 @@
+{
+  "type": "immersiveengineering:crusher",
+  "energy": 3200,
+  "input": {
+    "tag": "recursivecraft:infected_mushrooms"
+  },
+  "result": {
+    "id": "recursivecraft:moss_fungal_sample",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ]
+}

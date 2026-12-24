@@ -1,0 +1,21 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "recursivecraft:moss_crystal"
+    }
+  ],
+  "processing_time": 150,
+  "results": [
+    {
+      "id": "recursivecraft:moss_dust",
+      "count": 1
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

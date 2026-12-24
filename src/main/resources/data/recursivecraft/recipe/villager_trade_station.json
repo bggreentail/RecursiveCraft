@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": { "item": "minecraft:emerald_block" },
+    "F": { "item": "ae2:fluix_crystal" },
+    "T": { "item": "ae2:terminal" }
+  },
+  "pattern": ["FEF", "ETE", "FEF"],
+  "result": { "count": 1, "id": "recursivecraft:villager_trade_station" }
+}

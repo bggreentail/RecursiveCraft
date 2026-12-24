@@ -1,0 +1,10 @@
+{
+  "type": "recursivecraft:infected_moss_geode",
+  "biomes": [
+    "recursivecraft:infected_mushroom_fields",
+    "recursivecraft:infected_lush_caves"
+  ],
+  "step": "local_modifications",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

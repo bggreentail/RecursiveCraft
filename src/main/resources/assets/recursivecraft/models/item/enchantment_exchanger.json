@@ -1,0 +1,7 @@
+{
+  "parent": "recursivecraft:block/enchantment_exchanger",
+  "loader": "neoforge:obj",
+  "model": "recursivecraft:models/block/enchantment_exchanger_item.obj",
+  "automatic_culling": false,
+  "emissive_ambient": true
+}

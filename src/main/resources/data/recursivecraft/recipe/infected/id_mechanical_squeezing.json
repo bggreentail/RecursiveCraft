@@ -1,0 +1,21 @@
+{
+  "type": "integrateddynamics:mechanical_squeezer",
+  "input_item": {
+    "tag": "recursivecraft:infected_mushrooms"
+  },
+  "output_items": [
+    {
+      "item": {
+        "id": "recursivecraft:moss_fungal_sample",
+        "count": 1
+      }
+    }
+  ],
+  "duration": 40,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "integrateddynamics"
+    }
+  ]
+}

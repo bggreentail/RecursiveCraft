@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "recursivecraft:moss_cell_component_256k"
+    },
+    {
+      "item": "recursivecraft:moss_cell_component_256k"
+    },
+    {
+      "item": "recursivecraft:moss_cell_component_256k"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    },
+    {
+      "item": "recursivecraft:moss_crystal_block"
+    },
+    {
+      "item": "minecraft:glass"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "recursivecraft:moss_cell_component_1m"
+  }
+}

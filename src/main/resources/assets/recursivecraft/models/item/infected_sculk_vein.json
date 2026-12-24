@@ -1,0 +1,6 @@
+{
+  "parent": "recursivecraft:item/infected_generated",
+  "textures": {
+    "layer0": "recursivecraft:block/infected_sculk_vein"
+  }
+}

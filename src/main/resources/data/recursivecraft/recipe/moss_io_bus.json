@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "ae2:import_bus"
+    },
+    {
+      "item": "ae2:export_bus"
+    },
+    {
+      "item": "recursivecraft:moss_crystal"
+    }
+  ],
+  "result": {
+    "id": "recursivecraft:moss_interface",
+    "count": 1
+  }
+}

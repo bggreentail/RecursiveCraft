@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "recursivecraft:moss_crystal_block",
+    "recursivecraft:moss_mother_rock",
+    "recursivecraft:flawed_moss_mother_rock",
+    "recursivecraft:chipped_moss_mother_rock",
+    "recursivecraft:damaged_moss_mother_rock",
+    "recursivecraft:small_moss_bud",
+    "recursivecraft:medium_moss_bud",
+    "recursivecraft:large_moss_bud",
+    "recursivecraft:moss_cluster",
+    "recursivecraft:moss_interface",
+    "recursivecraft:infected_geode_shell",
+    "recursivecraft:infected_geode_calcite",
+    "recursivecraft:infected_geode_lining"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "category": "misc",
+  "result": {
+    "id": "recursivecraft:fortune_card_2",
+    "count": 1
+  },
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "recursivecraft:fortune_card"
+    },
+    {
+      "item": "recursivecraft:fortune_card"
+    },
+    {
+      "item": "recursivecraft:fortune_card"
+    },
+    {
+      "item": "recursivecraft:fortune_card"
+    },
+    {
+      "item": "ae2:engineering_processor"
+    },
+    {
+      "item": "minecraft:comparator"
+    },
+    {
+      "item": "minecraft:repeater"
+    },
+    {
+      "item": "minecraft:redstone_block"
+    },
+    {
+      "item": "ae2:calculation_processor"
+    }
+  ]
+}

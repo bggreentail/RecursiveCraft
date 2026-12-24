@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "layer": "compatibility",
+  "requiresMods": {
+    "ae2": "[19.2,20)"
+  },
+  "purposes": [
+    {
+      "id": "use:transport",
+      "operation": "append",
+      "items": [
+        "ae2:import_bus",
+        "ae2:export_bus"
+      ],
+      "positive": [
+        "ae2:import_bus",
+        "ae2:export_bus"
+      ]
+    }
+  ]
+}

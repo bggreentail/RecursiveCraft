@@ -1,0 +1,6 @@
+{
+  "parent": "recursivecraft:block/infected_cube_all",
+  "textures": {
+    "all": "recursivecraft:block/infected_mushroom_stem"
+  }
+}

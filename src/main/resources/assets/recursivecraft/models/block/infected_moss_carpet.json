@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/carpet",
+  "textures": {
+    "wool": "recursivecraft:block/infected_mycelium_top"
+  }
+}

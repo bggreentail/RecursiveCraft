@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": { "item": "ae2:advanced_card" },
+    "D": { "item": "minecraft:diamond" },
+    "L": { "item": "minecraft:lapis_lazuli" }
+  },
+  "pattern": [
+    "LDL",
+    "DAD",
+    "LDL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "recursivecraft:fortune_card"
+  }
+}

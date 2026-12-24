@@ -1,0 +1,23 @@
+{
+  "type": "modern_industrialization:macerator",
+  "duration": 100,
+  "eu": 2,
+  "item_inputs": [
+    {
+      "tag": "recursivecraft:infected_mushrooms",
+      "amount": 1
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "recursivecraft:moss_fungal_sample",
+      "amount": 1
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "modern_industrialization"
+    }
+  ]
+}

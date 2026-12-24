@@ -1,0 +1,37 @@
+{
+  "category": "misc",
+  "result": {
+    "id": "recursivecraft:speed_card_3",
+    "count": 1
+  },
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "recursivecraft:speed_card_2"
+    },
+    {
+      "item": "recursivecraft:speed_card_2"
+    },
+    {
+      "item": "recursivecraft:speed_card_2"
+    },
+    {
+      "item": "recursivecraft:speed_card_2"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "minecraft:netherite_scrap"
+    },
+    {
+      "item": "minecraft:netherite_scrap"
+    },
+    {
+      "item": "minecraft:netherite_ingot"
+    },
+    {
+      "item": "ae2:item_cell_housing"
+    }
+  ]
+}

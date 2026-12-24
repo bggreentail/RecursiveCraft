@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": { "item": "ae2:advanced_card" },
+    "B": { "item": "minecraft:bone" },
+    "S": { "item": "minecraft:wheat_seeds" }
+  },
+  "pattern": ["SBS", "BAB", "SBS"],
+  "result": { "count": 1, "id": "recursivecraft:seed_retention_card" }
+}

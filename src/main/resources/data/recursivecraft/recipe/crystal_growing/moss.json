@@ -1,0 +1,13 @@
+{
+  "type": "recursivecraft:crystal_growing",
+  "seed": { "item": "recursivecraft:moss_crystal" },
+  "result": { "id": "recursivecraft:moss_crystal", "count": 2 },
+  "substrate": [
+    { "item": "recursivecraft:moss_mother_rock" },
+    { "item": "recursivecraft:flawed_moss_mother_rock" },
+    { "item": "recursivecraft:chipped_moss_mother_rock" },
+    { "item": "recursivecraft:damaged_moss_mother_rock" },
+    { "item": "minecraft:water_bucket" }
+  ],
+  "display_block": "recursivecraft:moss_cluster"
+}

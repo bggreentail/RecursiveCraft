@@ -1,0 +1,6 @@
+{
+  "parent": "recursivecraft:block/infected_template_single_face",
+  "textures": {
+    "texture": "recursivecraft:block/infected_brown_mushroom_block"
+  }
+}

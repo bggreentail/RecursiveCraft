@@ -1,0 +1,22 @@
+{
+  "type": "enderio:sag_milling",
+  "bonus": "none",
+  "energy": 2400,
+  "input": {
+    "item": "recursivecraft:moss_crystal"
+  },
+  "outputs": [
+    {
+      "item": {
+        "id": "recursivecraft:moss_dust",
+        "count": 1
+      }
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "enderio"
+    }
+  ]
+}

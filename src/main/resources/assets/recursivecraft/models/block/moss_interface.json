@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "recursivecraft:block/moss_interface_front",
+    "north": "recursivecraft:block/moss_interface_front",
+    "south": "recursivecraft:block/moss_interface_rear",
+    "east": "recursivecraft:block/moss_interface_side",
+    "west": "recursivecraft:block/moss_interface_side",
+    "up": "recursivecraft:block/moss_interface_side",
+    "down": "recursivecraft:block/moss_interface_side"
+  }
+}

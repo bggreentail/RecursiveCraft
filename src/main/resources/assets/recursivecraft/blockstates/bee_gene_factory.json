@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "recursivecraft:block/machine_part"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "recursivecraft:block/me_spawner" },
+    "facing=east": { "model": "recursivecraft:block/me_spawner", "y": 90 },
+    "facing=south": { "model": "recursivecraft:block/me_spawner", "y": 180 },
+    "facing=west": { "model": "recursivecraft:block/me_spawner", "y": 270 }
+  }
+}

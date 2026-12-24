@@ -1,0 +1,7 @@
+{
+  "parent": "recursivecraft:block/auto_farm",
+  "loader": "neoforge:obj",
+  "model": "recursivecraft:models/block/auto_farm_item.obj",
+  "automatic_culling": false,
+  "emissive_ambient": true
+}

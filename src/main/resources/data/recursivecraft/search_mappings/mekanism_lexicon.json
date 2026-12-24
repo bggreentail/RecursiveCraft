@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 3,
+  "layer": "compatibility",
+  "requiresMods": {
+    "mekanism": "[10.7,11)"
+  },
+  "dictionary": [
+    {
+      "id": "tag:minecraft:item:mekanism:clumps",
+      "registry": "minecraft:item",
+      "tag": "mekanism:clumps",
+      "name": "矿碎块",
+      "aliases": [
+        "clumps"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:mekanism:crystals",
+      "registry": "minecraft:item",
+      "tag": "mekanism:crystals",
+      "name": "矿晶体",
+      "aliases": [
+        "crystals"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:mekanism:dirty_dusts",
+      "registry": "minecraft:item",
+      "tag": "mekanism:dirty_dusts",
+      "name": "浊粉",
+      "aliases": [
+        "dirty_dusts"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:mekanism:shards",
+      "registry": "minecraft:item",
+      "tag": "mekanism:shards",
+      "name": "矿碎片",
+      "aliases": [
+        "shards"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:mekanism:configurators",
+      "registry": "minecraft:item",
+      "tag": "mekanism:configurators",
+      "name": "配置器",
+      "aliases": [
+        "configurators"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:mekanism:alloys/atomic",
+      "registry": "minecraft:item",
+      "tag": "mekanism:alloys/atomic",
+      "name": "原子合金",
+      "aliases": [
+        "atomic"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:mekanism:alloys/infused",
+      "registry": "minecraft:item",
+      "tag": "mekanism:alloys/infused",
+      "name": "灌注合金",
+      "aliases": [
+        "infused"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:mekanism:alloys/reinforced",
+      "registry": "minecraft:item",
+      "tag": "mekanism:alloys/reinforced",
+      "name": "强化合金",
+      "aliases": [
+        "reinforced"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:mekanism:personal_storage",
+      "registry": "minecraft:item",
+      "tag": "mekanism:personal_storage",
+      "name": "个人存储",
+      "aliases": [
+        "personal_storage"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:block:mekanism:personal_storage",
+      "registry": "minecraft:block",
+      "tag": "mekanism:personal_storage",
+      "name": "个人存储方块",
+      "aliases": [
+        "personal_storage"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    }
+  ]
+}

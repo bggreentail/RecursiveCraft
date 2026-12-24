@@ -1,0 +1,12 @@
+manual_pattern_provider.png is copied without pixel changes from
+AE2 Lightning Tech 1.1.4: assets/ae2/textures/guis/ex_pattern_provider.png.
+
+Original project: AE2 Lightning Tech by MOAKIEE, CystrySU, gjmhmm8,
+_leng, TedXenon, and MHanHanBing.
+Source: https://github.com/ae2lt/AE2-Lightning-Tech
+Visual asset license: Creative Commons Attribution-NonCommercial-ShareAlike
+3.0 Unported (CC BY-NC-SA 3.0).
+License: https://creativecommons.org/licenses/by-nc-sa/3.0/
+
+Recursive Craft uses the same 176x245 background with its own controls and
+recipe execution code. No endorsement by the original creators is implied.

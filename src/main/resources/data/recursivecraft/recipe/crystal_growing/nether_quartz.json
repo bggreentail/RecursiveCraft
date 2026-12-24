@@ -1,0 +1,19 @@
+{
+  "type": "recursivecraft:crystal_growing",
+  "seed": {
+    "item": "minecraft:quartz"
+  },
+  "result": {
+    "id": "minecraft:quartz",
+    "count": 2
+  },
+  "substrate": [
+    {
+      "item": "minecraft:quartz_block"
+    },
+    {
+      "item": "minecraft:water_bucket"
+    }
+  ],
+  "display_block": "minecraft:amethyst_cluster"
+}

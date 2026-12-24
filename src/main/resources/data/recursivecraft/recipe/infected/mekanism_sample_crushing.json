@@ -1,0 +1,17 @@
+{
+  "type": "mekanism:crushing",
+  "input": {
+    "tag": "recursivecraft:infected_mushrooms",
+    "count": 1
+  },
+  "output": {
+    "id": "recursivecraft:moss_fungal_sample",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ]
+}

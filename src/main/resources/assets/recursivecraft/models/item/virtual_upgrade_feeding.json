@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "recursivecraft:item/terminal_upgrade_feeding"
+  }
+}

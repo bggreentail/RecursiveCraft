@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:obj",
+  "model": "recursivecraft:models/block/animated/auto_farm_head.obj",
+  "automatic_culling": false,
+  "ambientocclusion": false,
+  "emissive_ambient": true,
+  "render_type": "minecraft:cutout"
+}

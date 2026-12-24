@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:or",
+      "values": [
+        { "type": "neoforge:mod_loaded", "modid": "apothic_spawners" },
+        { "type": "neoforge:mod_loaded", "modid": "apotheosis" }
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": { "item": "ae2:calculation_processor" },
+    "F": { "item": "ae2:fluix_crystal" },
+    "G": { "item": "minecraft:tinted_glass" },
+    "Q": { "item": "ae2:quartz_glass" }
+  },
+  "pattern": [" Q ", "FCF", " G "],
+  "result": { "count": 1, "id": "recursivecraft:entity_scanner" }
+}

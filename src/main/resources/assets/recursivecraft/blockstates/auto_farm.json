@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "recursivecraft:block/auto_farm" },
+    "facing=east": { "model": "recursivecraft:block/auto_farm", "y": 90 },
+    "facing=south": { "model": "recursivecraft:block/auto_farm", "y": 180 },
+    "facing=west": { "model": "recursivecraft:block/auto_farm", "y": 270 }
+  }
+}

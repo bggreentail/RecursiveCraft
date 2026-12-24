@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "productivebees"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "SBS",
+    "ARA"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "S": {
+      "item": "productivebees:bee_cage"
+    },
+    "B": {
+      "item": "productivebees:breeding_chamber"
+    },
+    "A": {
+      "item": "ae2:fluix_crystal"
+    },
+    "R": {
+      "item": "ae2:engineering_processor"
+    }
+  },
+  "result": {
+    "id": "recursivecraft:bee_breeding_factory",
+    "count": 1
+  }
+}

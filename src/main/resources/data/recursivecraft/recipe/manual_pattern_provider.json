@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IGI",
+    "GPG",
+    "IGI"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "G": {
+      "item": "minecraft:green_dye"
+    },
+    "P": {
+      "item": "ae2:pattern_provider"
+    }
+  },
+  "result": {
+    "id": "recursivecraft:manual_pattern_provider",
+    "count": 1
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 3,
+  "layer": "compatibility",
+  "requiresMods": {
+    "ae2": "[19.2,20)"
+  },
+  "dictionary": [
+    {
+      "id": "tag:minecraft:item:ae2:all_certus_quartz",
+      "registry": "minecraft:item",
+      "tag": "ae2:all_certus_quartz",
+      "name": "赛特斯石英类",
+      "aliases": [
+        "all_certus_quartz"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:ae2:all_fluix",
+      "registry": "minecraft:item",
+      "tag": "ae2:all_fluix",
+      "name": "福鲁伊克斯类",
+      "aliases": [
+        "all_fluix"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:ae2:all_nether_quartz",
+      "registry": "minecraft:item",
+      "tag": "ae2:all_nether_quartz",
+      "name": "下界石英类",
+      "aliases": [
+        "all_nether_quartz"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:ae2:all_quartz",
+      "registry": "minecraft:item",
+      "tag": "ae2:all_quartz",
+      "name": "石英类",
+      "aliases": [
+        "all_quartz"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:ae2:all_quartz_dust",
+      "registry": "minecraft:item",
+      "tag": "ae2:all_quartz_dust",
+      "name": "石英粉",
+      "aliases": [
+        "all_quartz_dust"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:ae2:glass_cable",
+      "registry": "minecraft:item",
+      "tag": "ae2:glass_cable",
+      "name": "玻璃线缆",
+      "aliases": [
+        "glass_cable"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:ae2:covered_cable",
+      "registry": "minecraft:item",
+      "tag": "ae2:covered_cable",
+      "name": "包覆线缆",
+      "aliases": [
+        "covered_cable"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:ae2:smart_cable",
+      "registry": "minecraft:item",
+      "tag": "ae2:smart_cable",
+      "name": "智能线缆",
+      "aliases": [
+        "smart_cable"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:ae2:covered_dense_cable",
+      "registry": "minecraft:item",
+      "tag": "ae2:covered_dense_cable",
+      "name": "包覆致密线缆",
+      "aliases": [
+        "covered_dense_cable"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:ae2:smart_dense_cable",
+      "registry": "minecraft:item",
+      "tag": "ae2:smart_dense_cable",
+      "name": "智能致密线缆",
+      "aliases": [
+        "smart_dense_cable"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:ae2:inscriber_presses",
+      "registry": "minecraft:item",
+      "tag": "ae2:inscriber_presses",
+      "name": "压印模板",
+      "aliases": [
+        "inscriber_presses"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:ae2:illuminated_panel",
+      "registry": "minecraft:item",
+      "tag": "ae2:illuminated_panel",
+      "name": "发光面板",
+      "aliases": [
+        "illuminated_panel"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:ae2:interface",
+      "registry": "minecraft:item",
+      "tag": "ae2:interface",
+      "name": "接口",
+      "aliases": [
+        "interface"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:ae2:pattern_provider",
+      "registry": "minecraft:item",
+      "tag": "ae2:pattern_provider",
+      "name": "样板供应器",
+      "aliases": [
+        "pattern_provider"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:ae2:paint_balls",
+      "registry": "minecraft:item",
+      "tag": "ae2:paint_balls",
+      "name": "染色球",
+      "aliases": [
+        "paint_balls"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:ae2:lumen_paint_balls",
+      "registry": "minecraft:item",
+      "tag": "ae2:lumen_paint_balls",
+      "name": "流明染色球",
+      "aliases": [
+        "lumen_paint_balls"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    },
+    {
+      "id": "tag:minecraft:item:ae2:quartz_wrench",
+      "registry": "minecraft:item",
+      "tag": "ae2:quartz_wrench",
+      "name": "石英扳手",
+      "aliases": [
+        "quartz_wrench"
+      ],
+      "description": "模组专有标签的精确中文映射；不推断额外用途"
+    }
+  ]
+}

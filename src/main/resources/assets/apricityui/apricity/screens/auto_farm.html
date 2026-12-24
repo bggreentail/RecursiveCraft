@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="aui-font-mode" content="web">
+<meta name="aui-viewport" content="mode=fixed,width=760,height=600">
+<meta name="aui-mouse-events" content="intercept">
+<!--
+================================================================================
+  ME 自动种植站（recursivecraft:auto_farm）· ApricityUI 实际页面
+  --------------------------------------------------------------------------
+  皮肤基准：AE2 本体 GUI 的色彩契约（反编译 appliedenergistics2-19.2.17 核对）
+        #CBCCD4  面板底      #413F54  外描边（1px）
+        #F2F2F2  内高光      #878FA5  内阴影
+  强调色取本机方块贴图 auto_farm_top.png 的琥珀橙 #FCA001；
+  生长绿取贴图里的作物绿 #4E8A1B / #A2D121。
+  --------------------------------------------------------------------------
+  真实槽位（服务端 IItemHandler，21 格）：block_entity 容器内 21 个手写 <slot>
+    0..15   种源（16 张栽培床）
+    16..18  植株基底     19..20  升级模块
+  由于手写 slot 必须是 <container> 的直接子级，21 个真实槽用
+  .slotlayer 绝对定位浮在装饰卡片之上；坐标由下列几何反算，改版式要一起改：
+    .beds  left 10, top 116, 4 列 × 117.5px + 6px gap, 行高 50 + 6 gap
+      床 (c,r) 卡原点 = (10 + c*123.5, 116 + r*56)
+      卡内 .seed 位置 = 卡原点 + (9, 5)，尺寸 18×18
+      → 床槽 i=r*4+c  at (19 + c*123.5, 121 + r*56)
+    右轨 left 510：
+      植株基底 3 槽 at (519/546/573, 130)，升级 2 槽 at (521/539, 204)，18px 连体
+  --------------------------------------------------------------------------
+  动态数据全部由 Java 侧页面桥（AuiFarmPageBinder）写入；页面 JS 只负责
+  页签切换、筛选、选中和量槽骨架。JS↔Java 契约写在 #root 的 data-* 上：
+    #root[data-tab] 当前页签   #root[data-sel] 选中床号   #root[data-filter] 筛选
+  AUI 差异备忘：无常规默认样式、无 text-shadow（改用 text-stroke）、
+  无 radial/conic/repeating-linear-gradient（量槽用显式分段 div）、
+  calc() 只支持加减、负 margin 会被夹到 0。
+================================================================================
+-->
+<style>
+/* ==========================================================================
+   0. 色彩 token —— 全部取自 AE2 本体 GUI，不要随手改
+   ========================================================================== */
+body{
+  --panel:      #CBCCD4;
+  --bevel-hi:   #F2F2F2;
+  --bevel-lo:   #878FA5;
+  --edge:       #413F54;
+
+  --panel-sink: #B9BCC8;
+  --panel-soft: #C2C4CE;
+  --ink:        #3A3050;
+  --ink-mid:    #5C5875;
+  --ink-dim:    #7B7794;
+
+  --amber:      #FCA001;
+  --amber-dk:   #C07400;
+  --amber-dp:   #8F5600;
+
+  --grow:       #4E8A1B;
+  --grow-lt:    #A2D121;
+  --miss:       #C8860A;
+  --block:      #B0362B;
+  --unk:        #6E7290;
+  --off:        #9CA0B0;
+
+  --miss-tx:    #8A5A00;
+  --block-tx:   #98231A;
+  --unk-tx:     #565A72;
+  --grow-tx:    #3F6E14;
+
+  --fe:         #E0913A;
+  --ae:         #9B59D0;
+  --water:      #2F83D0;
+  --meter-frame:#565B74;
+  --meter-slot: #3E4256;
+  --meter-tick: #525670;
+  --meter-on:   #5F6478;
+
+  --slot-edge:  #373737;
+  --slot-fill:  #8B8B8B;
+  --slot-hi:    #FFFFFF;
+
+  --fe-tx:      #A5680A;
+  --ae-tx:      #6E33A0;
+  --wa-tx:      #1F6CB0;
+
+  margin:0; padding:0;
+  background:#191A1F;
+  font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:16px;
+}
+*{ box-sizing:border-box; }
+
+/* ==========================================================================
+   1. 画布：AE2 的平面 + 1px 双色倒角
+   ========================================================================== */
+#root{
+  position:relative; width:760px; height:600px;
+  background:var(--panel);
+  border:1px solid var(--edge);
+  box-shadow:inset 1px 1px 0 var(--bevel-hi), inset -1px -1px 0 var(--bevel-lo);
+  color:var(--ink);
+  font-size:11px; line-height:1.3;
+  user-select:none;
+  overflow:hidden;
+}
+.sunk{
+  background:var(--panel-sink);
+  box-shadow:inset 1px 1px 0 var(--bevel-lo), inset -1px -1px 0 var(--bevel-hi);
+}
+.raised{
+  background:var(--panel-soft);
+  box-shadow:inset 1px 1px 0 var(--bevel-hi), inset -1px -1px 0 var(--bevel-lo), 0 0 0 1px var(--edge);
+}
+
+/* AE2 式按钮 */
+.btn{
+  border:1px solid var(--edge); background:#9A9FB4; color:#FFFFFF;
+  box-shadow:inset 1px 1px 0 #ADB0C4, inset -1px -1px 0 #696D88;
+  font:inherit; font-size:11px; font-weight:700; letter-spacing:.3px;
+  cursor:pointer; padding:0 10px; height:24px;
+}
+.btn:hover{ background:#9CD3FF; box-shadow:inset 1px 1px 0 #DAFFFF, inset -1px -1px 0 #708CBA; color:#20304A; }
+.btn:active{ background:#696D88; box-shadow:inset 1px 1px 0 #878FA5, inset -1px -1px 0 #ADB0C4; color:#FFFFFF; }
+
+/* 可点区域（div 当按钮用） */
+.hit{ cursor:pointer; }
+
+/* ==========================================================================
+   2. 标题栏  y0 h44
+   ========================================================================== */
+.titlebar{
+  position:absolute; left:0; top:0; width:100%; height:44px;
+  display:flex; align-items:center; gap:9px; padding:0 11px;
+  background:var(--panel-soft);
+  border-bottom:1px solid var(--edge);
+  box-shadow:0 1px 0 var(--bevel-lo);
+}
+.tb-title{ display:flex; flex-direction:column; }
+.tb-title b{ font-size:13.5px; font-weight:700; letter-spacing:.9px; color:var(--ink); }
+.tb-title span{ font-size:9.5px; color:var(--ink-dim); letter-spacing:.2px; }
+.tb-grow{ flex:1; }
+.tb-net{
+  display:flex; align-items:center; gap:6px; height:20px; padding:0 9px;
+  font-size:10px; color:var(--ink);
+  background:var(--panel-sink);
+  box-shadow:inset 1px 1px 0 var(--bevel-lo), inset -1px -1px 0 var(--bevel-hi);
+}
+.dot{ width:7px; height:7px; flex:none; background:var(--off); box-shadow:0 0 0 1px var(--edge); }
+.dot.ok{ background:var(--grow-lt); }
+.dot.run{ background:var(--grow-lt); animation:blink 1100ms steps(2) infinite; }
+.dot.warn{ background:var(--amber); }
+.dot.bad{ background:var(--block); }
+@keyframes blink{ 0%{opacity:1} 50%{opacity:.2} 100%{opacity:1} }
+
+/* ==========================================================================
+   3. 页签条  y44 h34
+   ========================================================================== */
+.tabbar{
+  position:absolute; left:0; top:44px; width:100%; height:34px;
+  display:flex; align-items:stretch; padding:0 11px;
+  border-bottom:1px solid var(--edge);
+}
+.tab{
+  position:relative; flex:none; height:33px; padding:0 15px;
+  display:flex; align-items:center; gap:7px;
+  background:var(--panel-sink); color:var(--ink-dim);
+  border:0; font:inherit; font-size:11.5px; letter-spacing:.4px; cursor:pointer;
+  box-shadow:inset 1px 1px 0 var(--bevel-hi);
+}
+.tab.mid{ box-shadow:inset 1px 1px 0 var(--bevel-hi), inset 1px 0 0 var(--bevel-lo); }
+.tab:hover{ background:var(--panel-soft); color:var(--ink); }
+.tab .n{
+  min-width:16px; height:14px; line-height:14px; padding:0 3px;
+  text-align:center; font-size:9px; font-weight:700;
+  background:var(--panel); color:var(--ink-dim);
+  box-shadow:inset 1px 1px 0 var(--bevel-lo);
+}
+.tab.active{
+  background:var(--panel); color:var(--ink); font-weight:700;
+  box-shadow:inset 0 3px 0 var(--amber), inset 1px 0 0 var(--bevel-hi);
+}
+.tab.active .n{ background:var(--amber); color:#3A2400; box-shadow:none; }
+.tabbar .grow{ flex:1; }
+.tab-status{
+  display:flex; align-items:center; gap:6px; height:20px; padding:0 9px; margin:0 0 4px;
+  align-self:flex-end;
+  font-size:10px; font-weight:700; color:var(--ink);
+  background:var(--panel-sink);
+  box-shadow:inset 1px 1px 0 var(--bevel-lo), inset -1px -1px 0 var(--bevel-hi);
+}
+
+/* ==========================================================================
+   4. 主体  y78 h342 —— 左主区 488 + 间隙 12 + 右轨 240，左右各留 10
+   ========================================================================== */
+.body{
+  position:absolute; left:0; top:78px; width:100%; height:342px;
+  display:flex; gap:12px; padding:0 10px;
+}
+.col-main{ width:488px; flex:none; }
+.rail{ width:240px; flex:none; }
+.page{ display:none; flex-direction:column; gap:10px; height:100%; }
+.page.on{ display:flex; }
+
+.h{
+  display:flex; align-items:center; gap:6px;
+  font-size:11px; font-weight:700; letter-spacing:.7px; color:var(--ink);
+  margin-bottom:7px;
+}
+.h:before{ content:""; width:3px; height:11px; flex:none; background:var(--amber); }
+.h .r{ margin-left:auto; font-size:9.5px; font-weight:400; letter-spacing:0; color:var(--ink-dim); }
+.block{ display:flex; flex-direction:column; padding:8px 9px; }
+
+/* ==========================================================================
+   5. 页签 · 栽培阵列（page 0 · 默认页）
+   ========================================================================== */
+.filters{ display:flex; height:28px; flex:none; }
+.filters .f{
+  flex:1; display:flex; align-items:center; justify-content:center; gap:6px;
+  background:var(--panel-sink); border:0; cursor:pointer;
+  font:inherit; font-size:10.5px; color:var(--ink-dim);
+  box-shadow:inset 1px 1px 0 var(--bevel-lo), inset -1px -1px 0 var(--bevel-hi);
+}
+.filters .f + .f{ margin-left:1px; }
+.filters .f:hover{ background:var(--panel-soft); }
+.filters .f.on{
+  background:var(--panel); color:var(--ink);
+  box-shadow:inset 0 -3px 0 var(--amber), inset 1px 1px 0 var(--bevel-hi), inset -1px -1px 0 var(--bevel-lo);
+}
+.filters .f b{ font-size:13.5px; font-weight:700; }
+.filters .f i{ width:8px; height:8px; flex:none; box-shadow:0 0 0 1px var(--edge); }
+.filters .f.f-all   i{ background:var(--ink-dim); }
+.filters .f.f-grow  i{ background:var(--grow-lt); }
+.filters .f.f-issue i{ background:var(--amber); }
+.filters .f.f-dead  i{ background:var(--block); }
+
+/* 16 床 = 4 列 × 4 行。行高 50 是算出来的：
+   filters 28 + gap 10 + beds(4×50+3×6=218) + gap 10 + 体检条 76 = 342（= .body 高）。 */
+.beds{
+  flex:none;
+  display:grid; gap:6px;
+  grid-template-columns:117.5px 117.5px 117.5px 117.5px;
+  grid-template-rows:50px 50px 50px 50px;
+  align-content:start;
+}
+.bed{
+  position:relative; display:flex; flex-direction:column;
+  padding:5px 6px 0 9px; cursor:pointer;
+  background:var(--panel-soft);
+  box-shadow:inset 1px 1px 0 var(--bevel-hi), inset -1px -1px 0 var(--bevel-lo), 0 0 0 1px var(--edge);
+}
+.bed:hover{ background:var(--panel); }
+.bed.hidden{ display:none; }
+.bed.sel{ box-shadow:inset 1px 1px 0 var(--bevel-hi), inset -1px -1px 0 var(--bevel-lo), 0 0 0 2px var(--amber); }
+.bed .rail-mark{ position:absolute; left:0; top:0; width:4px; height:50px; background:var(--off); }
+.bed.g .rail-mark{ background:var(--grow); }
+.bed.m .rail-mark{ background:var(--miss); }
+.bed.b .rail-mark{ background:var(--block); }
+.bed.u .rail-mark{ background:var(--unk); }
+
+.bed .r1{ display:flex; align-items:center; gap:5px; height:18px; flex:none; }
+.bed .nm{ min-width:0; flex:1; }
+.bed .nm b{
+  display:block; font-size:10.5px; font-weight:700; color:var(--ink);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.bed .no{
+  margin-left:auto; font-size:9px; font-weight:700; color:var(--ink-dim);
+  background:var(--panel-sink); padding:0 3px; height:12px; line-height:12px;
+  box-shadow:inset 1px 1px 0 var(--bevel-lo);
+}
+.bed .r2{ display:flex; align-items:center; gap:5px; margin-top:auto; margin-bottom:5px; }
+.bed .pbar{
+  position:relative; flex:1; height:8px;
+  background:var(--panel-sink);
+  box-shadow:inset 1px 1px 0 var(--bevel-lo), inset -1px -1px 0 var(--bevel-hi);
+}
+.bed .pbar i{ position:absolute; left:1px; top:1px; bottom:1px; width:0; background:var(--grow); }
+.bed.g.mature .pbar i{ background:var(--grow-lt); }
+.bed .pct{ flex:none; width:32px; text-align:right; font-size:10px; font-weight:700; color:var(--ink); }
+.bed.g .pct{ color:var(--grow-tx); }
+.bed.m .pct{ color:var(--miss-tx); }
+.bed.b .pct{ color:var(--block-tx); }
+.bed.u .pct{ color:var(--unk-tx); }
+.bed.e .pct{ color:var(--ink-dim); font-weight:400; }
+/* 卡内植物图标：只读展示槽（从 innerText 解析物品），不要它自绘背景 */
+.bed .seedicon{
+  position:relative; width:18px; height:18px; flex:none;
+  background:var(--slot-fill);
+  box-shadow:inset 1px 1px 0 var(--slot-edge), inset -1px -1px 0 var(--slot-hi);
+  --aui-slot-size:18px; --aui-slot-render-bg:0;
+}
+.bed.e .seedicon{ background:var(--panel-sink); box-shadow:inset 1px 1px 0 var(--bevel-lo), inset -1px -1px 0 var(--bevel-hi); }
+
+/* ==========================================================================
+   5b. 床位体检条 —— 点哪张床就体检哪张
+   ========================================================================== */
+.detail{ flex:1; min-height:0; display:flex; flex-direction:row; align-items:center; gap:12px; }
+.detail .pick{
+  flex:none; display:grid;
+  grid-template-columns:auto 22px; column-gap:6px; row-gap:4px; align-items:center;
+  padding:3px 7px;
+  background:var(--panel-sink);
+  box-shadow:inset 1px 1px 0 var(--bevel-lo), inset -1px -1px 0 var(--bevel-hi);
+}
+.detail .pick .pl{ font-size:9.5px; color:var(--ink-dim); text-align:right; letter-spacing:.3px; }
+.detail .pick slot{
+  width:22px; height:22px; cursor:default;
+  background:var(--slot-fill);
+  box-shadow:inset 1px 1px 0 var(--slot-edge), inset -1px -1px 0 var(--slot-hi);
+  --aui-slot-size:22px; --aui-slot-render-bg:0;
+}
+.detail .pick slot.void{
+  background:var(--panel-sink);
+  box-shadow:inset 1px 1px 0 var(--bevel-lo), inset -1px -1px 0 var(--bevel-hi);
+}
+.detail .dtx{ flex:1; min-width:0; overflow:hidden; }
+.detail .dtx b{
+  display:block; font-size:11.5px; font-weight:700; color:var(--ink);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.detail .dtx p{ margin:4px 0 0; font-size:10px; line-height:1.45; color:var(--ink-mid); }
+.detail .chip{
+  display:inline-block; margin-left:6px; padding:0 5px; height:14px; line-height:14px;
+  font-size:9px; font-weight:700; letter-spacing:.2px;
+  background:var(--panel-sink); color:var(--ink-dim); box-shadow:inset 1px 1px 0 var(--bevel-lo);
+}
+.detail .chip.g{ background:var(--grow);  color:#F2F2F2; box-shadow:none; }
+.detail .chip.m{ background:var(--miss);  color:#2B1A00; box-shadow:none; }
+.detail .chip.b{ background:var(--block); color:#F2F2F2; box-shadow:none; }
+.detail .chip.u{ background:var(--unk);   color:#F2F2F2; box-shadow:none; }
+.detail .chip.e{ background:var(--off);   color:#2B1A00; box-shadow:none; }
+.detail .dstat{ flex:none; display:flex; flex-direction:column; gap:3px; text-align:right; }
+.detail .dstat b{ font-size:12.5px; font-weight:700; color:var(--ink); line-height:1.1; }
+.detail .dstat span{ display:block; font-size:9px; color:var(--ink-dim); }
+
+/* ==========================================================================
+   6. 页签 · 产出回传（page 1）
+   ========================================================================== */
+.tiles3{ display:flex; gap:8px; height:58px; flex:none; }
+.tile{
+  flex:1; display:flex; flex-direction:column; justify-content:center; gap:1px;
+  padding:6px 10px;
+  background:var(--panel-soft);
+  box-shadow:inset 1px 1px 0 var(--bevel-hi), inset -1px -1px 0 var(--bevel-lo), 0 0 0 1px var(--edge);
+}
+.tile span{ font-size:9.5px; color:var(--ink-dim); letter-spacing:.3px; }
+.tile b{ font-size:19px; font-weight:700; color:var(--ink); letter-spacing:.4px; line-height:1.1; }
+.tile b u{ font-size:10px; font-weight:400; color:var(--ink-dim); text-decoration:none; margin-left:3px; }
+.tile.hot b{ color:var(--amber-dk); }
+
+.cache{ flex:1; min-height:0; display:flex; flex-direction:column; }
+.cache .btn{ height:18px; line-height:16px; padding:0 5px; font-size:10px; flex:none; }
+.cache-grid{
+  flex:1; min-height:0; overflow-y:auto;
+  display:grid; gap:2px;
+  grid-template-columns:repeat(22,18px);
+  align-content:start;
+  padding:4px;
+  background:var(--panel-sink);
+  box-shadow:inset 1px 1px 0 var(--bevel-lo), inset -1px -1px 0 var(--bevel-hi);
+}
+.cg{
+  position:relative; width:18px; height:18px;
+  background:var(--slot-fill);
+  box-shadow:inset 1px 1px 0 var(--slot-edge), inset -1px -1px 0 var(--slot-hi);
+  --aui-slot-size:18px; --aui-slot-render-bg:0;
+}
+.cg.void{ background:var(--panel-sink); box-shadow:inset 1px 1px 0 var(--bevel-lo), inset -1px -1px 0 var(--bevel-hi); }
+.cg .cnt{
+  position:absolute; right:0; bottom:0; font-size:9px; font-weight:700; line-height:1;
+  color:#FFF; text-stroke:2px #3F3F3F;
+}
+.flow{ flex:none; margin-top:8px; display:flex; align-items:center; gap:8px; font-size:10px; color:var(--ink-dim); }
+.flow .track{
+  flex:1; height:9px; background:var(--panel-sink); position:relative;
+  box-shadow:inset 1px 1px 0 var(--bevel-lo), inset -1px -1px 0 var(--bevel-hi);
+}
+.flow .track i{ position:absolute; left:1px; top:1px; bottom:1px; background:var(--amber); }
+.flow b{ color:var(--ink); font-weight:700; }
+
+.note{
+  flex:none; display:flex; gap:7px; padding:6px 8px;
+  background:var(--panel-sink);
+  box-shadow:inset 1px 1px 0 var(--bevel-lo), inset -1px -1px 0 var(--bevel-hi);
+  font-size:10px; color:var(--ink-mid); line-height:1.4;
+}
+.note:before{ content:""; flex:none; width:3px; height:26px; background:var(--amber); }
+.note.calm:before{ background:var(--bevel-lo); }
+
+/* ==========================================================================
+   7. 页签 · 网络与供能（page 2）
+   ========================================================================== */
+.kv{ display:flex; align-items:center; gap:8px; font-size:10.5px; }
+.kv + .kv{ margin-top:6px; }
+.kv .k{ width:62px; flex:none; color:var(--ink-dim); font-size:9.5px; letter-spacing:.3px; }
+.kv .v{ font-weight:700; color:var(--ink); }
+.kv .v.ok{ color:var(--grow); }
+.kv .v.mono{ letter-spacing:.5px; }
+.kv .sp{ flex:1; }
+
+.tiles2{
+  flex:1; display:grid; gap:8px;
+  grid-template-columns:226px 226px; grid-template-rows:110px 110px;
+}
+.tile2{
+  display:flex; flex-direction:column; justify-content:center; gap:3px;
+  padding:8px 10px;
+  background:var(--panel-soft);
+  box-shadow:inset 1px 1px 0 var(--bevel-hi), inset -1px -1px 0 var(--bevel-lo), 0 0 0 1px var(--edge);
+}
+.tile2 span{ font-size:9.5px; color:var(--ink-dim); letter-spacing:.3px; }
+.tile2 b{ font-size:15px; font-weight:700; color:var(--ink); }
+.tile2 b u{ font-size:9.5px; font-weight:400; color:var(--ink-dim); text-decoration:none; margin-left:2px; }
+.tile2 .sm{ font-size:9.5px; color:var(--ink-dim); }
+.tile2.fe b{ color:var(--fe-tx); }
+.tile2.ae b{ color:var(--ae-tx); }
+.tile2.wa b{ color:var(--wa-tx); }
+.tile2.en b{ color:var(--amber-dk); }
+
+/* ==========================================================================
+   8. 右轨：硬件接口 + 能源
+   ========================================================================== */
+.rail .hw{
+  position:absolute; left:510px; top:78px; width:240px; height:176px;
+  display:block; padding:0;
+}
+.rail .energy{
+  position:absolute; left:510px; top:264px; width:240px; height:156px;
+}
+.rail .hw .h{ position:absolute; left:9px; top:8px; margin:0; }
+.rail .hw .lab{
+  position:absolute; left:9px; display:flex; align-items:center; gap:5px;
+  font-size:9.5px; color:var(--ink-dim);
+}
+.rail .hw .lab b{ font-size:10.5px; color:var(--ink); font-weight:700; }
+.rail .hw .lab .r{ margin-left:6px; }
+.rail .hw .hint{ position:absolute; left:9px; font-size:9.5px; line-height:1.35; color:var(--ink-dim); }
+.rail .hw .hint.ok{ color:var(--grow); }
+.rail .hw .hint.warn{ color:var(--miss); }
+.rail .hw .lab.l-sub{ top:32px; }
+.rail .hw .hint.h-sub{ top:80px; }
+.rail .hw .lab.l-upg{ top:104px; }
+.rail .hw .hint.h-upg{ top:152px; }
+.rail .hw .slots-sub{ position:absolute; left:9px; top:52px; height:22px; }
+.rail .hw .slots-upg{ position:absolute; left:9px; top:124px; height:22px; }
+
+.rail .energy .h{ margin-bottom:5px; }
+.mhead{ display:flex; margin-bottom:5px; }
+.mhead div{ flex:1; text-align:center; font-size:10px; font-weight:700; letter-spacing:.5px; }
+.mhead .h-fe{ color:var(--fe-tx); }
+.mhead .h-ae{ color:var(--ae-tx); }
+.mhead .h-wa{ color:var(--wa-tx); }
+.meters{ flex:1; min-height:0; display:flex; }
+
+/* 量槽：竖向分段条（自下而上填充、顶格高光、25/50/75% 刻度） */
+.meter{ flex:1; display:flex; flex-direction:column; align-items:center; }
+.gauge{
+  position:relative; width:26px; flex:1; min-height:0;
+  display:flex; flex-direction:column-reverse; gap:2px;
+  padding:1px;
+  background:var(--meter-slot);
+  box-shadow:0 0 0 1px var(--meter-frame), inset 1px 1px 0 rgba(0,0,0,.35);
+}
+.gauge.tank{ width:30px; }
+.gauge .seg{ flex:1; background:var(--meter-on); }
+.gauge .seg.on{ background:var(--gauge-on, #8A8FA8); }
+.gauge .seg.cap{ background:var(--bevel-hi); }
+.gauge .tick{ position:absolute; left:0; width:7px; height:1px; background:var(--bevel-hi); opacity:.8; }
+.meter .val{ flex:none; margin-top:5px; text-align:center; font-size:10px; font-weight:700; color:var(--ink); }
+.meter .val u{ display:block; font-size:9px; font-weight:400; color:var(--ink-dim); text-decoration:none; }
+#gaugeFE{ --gauge-on:var(--fe); }
+#gaugeAE{ --gauge-on:var(--ae); }
+#gaugeWA{ --gauge-on:var(--water); }
+
+/* ==========================================================================
+   9. 底栏  y420 h62
+   ========================================================================== */
+.bottom{
+  position:absolute; left:0; top:420px; width:100%; height:62px;
+  display:flex; align-items:center; gap:12px; padding:0 11px;
+  background:var(--panel-soft);
+  border-top:1px solid var(--edge);
+  border-bottom:1px solid var(--edge);
+  box-shadow:inset 0 1px 0 var(--bevel-hi);
+}
+.sts{ display:flex; align-items:center; gap:9px; width:268px; flex:none; }
+.sts .lamp{
+  width:14px; height:14px; flex:none; background:var(--off);
+  box-shadow:0 0 0 1px var(--edge), inset 1px 1px 0 rgba(255,255,255,.35);
+}
+.sts .lamp.run{ background:var(--grow); animation:blink 1100ms steps(2) infinite; }
+.sts .lamp.warn{ background:var(--miss); }
+.sts .lamp.bad{ background:var(--block); }
+.sts .txt{ min-width:0; }
+.sts .txt b{ display:block; font-size:12px; font-weight:700; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.sts .txt span{ display:block; font-size:9.5px; color:var(--ink-dim); margin-top:2px; }
+
+.reads{ flex:1; display:flex; }
+.read{
+  flex:1; display:flex; flex-direction:column; align-items:center; gap:1px;
+  border-left:1px solid var(--bevel-lo); box-shadow:-1px 0 0 var(--bevel-hi);
+}
+.read b{ font-size:14px; font-weight:700; color:var(--ink); line-height:1.1; }
+.read b.hot{ color:var(--amber-dk); }
+.read span{ font-size:9.5px; color:var(--ink-dim); letter-spacing:.2px; }
+
+.ctl{ flex:none; display:flex; align-items:center; gap:10px; }
+
+/* 磁铁开关：22 轨道 + 11 方把手 + 右侧标签（对齐 AeUpgradeStyle.toggle） */
+.sw{ display:flex; align-items:center; gap:8px; cursor:pointer; }
+.sw .track{
+  position:relative; width:22px; height:12px; flex:none;
+  background:var(--panel-sink);
+  box-shadow:inset 1px 1px 0 var(--bevel-lo), inset -1px -1px 0 var(--bevel-hi), 0 0 0 1px var(--edge);
+}
+.sw .knob{
+  position:absolute; left:0; top:0; width:11px; height:11px;
+  background:#E4E5EA;
+  box-shadow:inset 1px 1px 0 #F6F7F9, inset -1px -1px 0 #9CA0B0, 0 0 0 1px var(--edge);
+}
+.sw .lbl{ font-size:10.5px; color:var(--ink-dim); letter-spacing:.3px; }
+.sw.on .track{ background:var(--grow); }
+.sw.on .knob{ left:10px; }
+.sw.on .lbl{ color:var(--ink); font-weight:700; }
+
+/* ==========================================================================
+   10. 玩家背包  y488 h112
+   ========================================================================== */
+.inv{
+  position:absolute; left:0; top:488px; width:100%; height:112px;
+  display:flex; flex-direction:column; align-items:center; padding-top:7px;
+}
+.inv .lab{ font-size:9.5px; color:var(--ink-dim); letter-spacing:.7px; margin-bottom:6px; }
+.invwrap{ display:flex; justify-content:center; }
+
+/* ==========================================================================
+   11. 真实槽位层 —— 覆盖整页但不吃指针，槽自己吃
+   ========================================================================== */
+.slotlayer{
+  position:absolute; left:0; top:0; width:760px; height:600px;
+  pointer-events:none;
+}
+.slotlayer slot{
+  position:absolute; pointer-events:auto;
+  background:var(--slot-fill);
+  box-shadow:inset 1px 1px 0 var(--slot-edge), inset -1px -1px 0 var(--slot-hi);
+}
+.slotlayer slot.bedslot{ width:18px; height:18px; --aui-slot-size:18px; --aui-slot-render-bg:0; }
+.slotlayer slot.railslot{
+  width:18px; height:18px; margin:2px; --aui-slot-size:18px; --aui-slot-render-bg:0;
+  background:#ADB0C4; box-shadow:inset 0 0 0 1px #F2F2F2, inset 0 2px 0 #9A9FB4;
+}
+.slotlayer slot.railslot:hover{
+  background:#A6BEDC; box-shadow:inset 0 0 0 1px #DAFFFF, inset 0 2px 0 #9BAFCD;
+}
+/* Embedded AE2 upgrade pair. The live slot elements still own input and stack rendering. */
+.slotlayer slot.railslot.upgrade{ margin:0; }
+.slotlayer slot.upgrade.first{ box-shadow:inset 1px 0 0 #F2F2F2,inset -1px 0 0 #CBCCD4,inset 0 1px 0 #F2F2F2,inset 0 -1px 0 #F2F2F2,inset 0 2px 0 #9A9FB4; }
+.slotlayer slot.upgrade.last{ box-shadow:inset -1px 0 0 #F2F2F2,inset 1px 0 0 #CBCCD4,inset 0 1px 0 #F2F2F2,inset 0 -1px 0 #F2F2F2,inset 0 2px 0 #9A9FB4; }
+.slotlayer slot.railslot.upgrade:hover{ box-shadow:inset 0 0 0 1px #DAFFFF,inset 0 2px 0 #9BAFCD; }
+</style>
+</head>
+<body>
+
+<div id="root" data-tab="0" data-sel="0" data-filter="all">
+
+  <!-- ===== 标题栏 ===== -->
+  <div class="titlebar">
+    <div class="tb-title">
+      <b>ME 自动种植站</b>
+      <span id="tbSub">—</span>
+    </div>
+    <div class="tb-grow"></div>
+    <div class="tb-net"><span class="dot" id="tbDot"></span><span id="tbNet">AE2 网络 · 未绑定</span></div>
+  </div>
+
+  <!-- ===== 页签条 ===== -->
+  <div class="tabbar">
+    <button class="tab active" data-t="0">栽培阵列 <span class="n" id="tabN0">16</span></button>
+    <button class="tab mid" data-t="1">产出回传 <span class="n" id="tabN1">0</span></button>
+    <button class="tab mid" data-t="2">网络与供能</button>
+    <div class="grow"></div>
+    <div class="tab-status"><span class="dot" id="tabDot"></span><span id="tabStatus">未绑定</span></div>
+  </div>
+
+  <!-- ===== 主体 ===== -->
+  <div class="body">
+    <div class="col-main">
+
+      <!-- --- 页 0：栽培阵列（默认页）--- -->
+      <div class="page on" data-p="0">
+        <div class="filters" id="filters">
+          <button class="f f-all on" data-f="all"><i></i>全部 <b id="fAllN">16</b></button>
+          <button class="f f-grow" data-f="grow"><i></i>生长中 <b id="fGrowN">0</b></button>
+          <button class="f f-issue" data-f="issue"><i></i>待处理 <b id="fIssueN">0</b></button>
+          <button class="f f-dead" data-f="dead"><i></i>已停用 <b id="fDeadN">0</b></button>
+        </div>
+        <div class="beds" id="beds"></div>
+        <div class="block detail" id="detail">
+          <div class="pick">
+            <span class="pl">植株</span><slot id="pickSeed" interactive="0" pointer="0"></slot>
+            <span class="pl">基底</span><slot id="pickSub" interactive="0" pointer="0" class="void"></slot>
+          </div>
+          <div class="dtx">
+            <b id="dName">—</b>
+            <p id="dReason">—</p>
+          </div>
+          <span class="chip" id="dChip">空床</span>
+          <div class="dstat">
+            <b id="dPct">—</b>
+            <span id="dStage">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- --- 页 1：产出回传 --- -->
+      <div class="page" data-p="1">
+        <div class="tiles3">
+          <div class="tile hot"><span>待回网堆数</span><b id="t1">0<u>组</u></b></div>
+          <div class="tile"><span>待回网物品</span><b id="t2">0<u>件</u></b></div>
+          <div class="tile"><span>累计结算批次</span><b id="t3">0<u>批</u></b></div>
+        </div>
+        <div class="block cache">
+          <div class="h">产出缓存 <span class="r" id="cacheCap">上限 2 048 组 · 只读</span>
+            <button class="btn" id="btnExport">自动回传：关</button>
+            <button class="btn" id="btnInventory">取放物品</button></div>
+          <div class="cache-grid" id="cacheGrid"></div>
+          <div class="flow">
+            <span>回传吞吐</span>
+            <div class="track"><i id="flowBar"></i></div>
+            <b id="flowTxt">—</b>
+            <span id="flowSpeed">速度卡 ×0</span>
+          </div>
+        </div>
+        <div class="note">开启自动回传后，网络离线或存储写满时产物暂存机内，恢复后继续回传。</div>
+      </div>
+
+      <!-- --- 页 2：网络与供能 --- -->
+      <div class="page" data-p="2">
+        <div class="block raised">
+          <div class="h">网络绑定</div>
+          <div class="kv"><span class="k">状态</span><span class="v" id="nStatus">未绑定</span>
+            <span class="sp"></span><span class="k">权限</span><span class="v" id="nOwner">所有者 · 本人</span></div>
+          <div class="kv"><span class="k">锚点</span><span class="v mono" id="nAnchor">—</span>
+            <span class="sp"></span><span class="k">运行</span><span class="v" id="nRunning">停止</span></div>
+        </div>
+        <div class="tiles2">
+          <div class="tile2 fe"><span>最近供能来源</span><b id="e1">—</b><div class="sm" id="e1s">FE 不足时自动切 AE</div></div>
+          <div class="tile2 ae"><span>最近 AE 消耗</span><b id="e2">0<u>AE</u></b><div class="sm">上一批结算</div></div>
+          <div class="tile2 fe"><span>最近 FE 消耗</span><b id="e3">0<u>kFE</u></b><div class="sm">上一批结算</div></div>
+          <div class="tile2 en"><span>每批基础能耗</span><b id="e4">0<u>FE</u></b><div class="sm" id="e4s">节能卡 ×0 · 未减免</div></div>
+        </div>
+        <div class="note calm"><span id="nNote">每床每批固定消耗 800 mB 水，由管道或 AE 网络自动补水；水槽见空时整批暂停并在底栏提示。</span></div>
+      </div>
+    </div>
+
+    <!-- --- 右轨：硬件接口 + 能源 --- -->
+    <div class="rail">
+      <div class="hw">
+        <div class="h">硬件接口</div>
+        <div class="lab l-sub"><b>植株基底</b><span>×3</span><span class="r">不消耗</span></div>
+        <!-- 基底 3 格 / 升级 2 格的实体是文件末尾 block_entity 容器里的真实槽，
+             这里只留标题与提示；真实槽用绝对定位浮在同一坐标上（见文件头注释） -->
+        <div class="hint h-sub" id="condHint">基底有效 · 三槽任一匹配即产出</div>
+        <div class="lab l-upg"><b>升级模块</b><span>×2</span><span class="r">每类可叠</span></div>
+        <div class="hint h-upg" id="upgHint">速度 ×0 · 增收 ×0 · 节能 ×0</div>
+      </div>
+      <div class="block energy">
+        <div class="h">能源与资源 <span class="r">实时</span></div>
+        <div class="mhead"><div class="h-fe">FE</div><div class="h-ae">AE</div><div class="h-wa">水</div></div>
+        <div class="meters">
+          <div class="meter"><div class="gauge" id="gaugeFE"></div><div class="val" id="valFE">—<u>FE</u></div></div>
+          <div class="meter"><div class="gauge" id="gaugeAE"></div><div class="val" id="valAE">—<u>占比</u></div></div>
+          <div class="meter"><div class="gauge tank" id="gaugeWA"></div><div class="val" id="valWA">—<u>mB 水</u></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 底栏 ===== -->
+  <div class="bottom">
+    <div class="sts">
+      <span class="lamp" id="bLamp"></span>
+      <div class="txt">
+        <b id="bTitle">未绑定网络</b>
+        <span id="bSub">—</span>
+      </div>
+    </div>
+    <div class="reads">
+      <div class="read"><b id="r1">0</b><span>种床位</span></div>
+      <div class="read"><b id="r2">0%</b><span>生长效率</span></div>
+      <div class="read"><b id="r3">0s</b><span>批次周期</span></div>
+      <div class="read"><b id="r4" class="hot">0</b><span>待处理床位</span></div>
+      <div class="read"><b id="r5">0</b><span>累计批次</span></div>
+    </div>
+    <div class="ctl">
+      <div class="sw" id="swRun" data-act="run"><span class="lbl">启用</span><span class="track"><span class="knob"></span></span></div>
+      <button class="btn" id="btnReset" data-act="reset">重置批次</button>
+      <button class="btn" id="btnRetention" data-act="retention">保种</button>
+    </div>
+  </div>
+
+  <!-- ===== 玩家背包 ===== -->
+  <div class="inv">
+    <div class="lab">玩家背包</div>
+    <div class="invwrap"><container id="player" bind="player" layout="preset:player"></container></div>
+  </div>
+
+  <!-- ===== 真实槽位层：block_entity 容器 21 格（全部手写，slot-index 0..20）=====
+       坐标 = 装饰卡片的 .seed 位置，改卡片版式必须一起改（见文件头注释） -->
+  <container id="block_entity" bind="block_entity" class="slotlayer">
+    <slot slot-index="0"  class="bedslot" style="left:19px;top:121px"></slot>
+    <slot slot-index="1"  class="bedslot" style="left:142.5px;top:121px"></slot>
+    <slot slot-index="2"  class="bedslot" style="left:266px;top:121px"></slot>
+    <slot slot-index="3"  class="bedslot" style="left:389.5px;top:121px"></slot>
+    <slot slot-index="4"  class="bedslot" style="left:19px;top:177px"></slot>
+    <slot slot-index="5"  class="bedslot" style="left:142.5px;top:177px"></slot>
+    <slot slot-index="6"  class="bedslot" style="left:266px;top:177px"></slot>
+    <slot slot-index="7"  class="bedslot" style="left:389.5px;top:177px"></slot>
+    <slot slot-index="8"  class="bedslot" style="left:19px;top:233px"></slot>
+    <slot slot-index="9"  class="bedslot" style="left:142.5px;top:233px"></slot>
+    <slot slot-index="10" class="bedslot" style="left:266px;top:233px"></slot>
+    <slot slot-index="11" class="bedslot" style="left:389.5px;top:233px"></slot>
+    <slot slot-index="12" class="bedslot" style="left:19px;top:289px"></slot>
+    <slot slot-index="13" class="bedslot" style="left:142.5px;top:289px"></slot>
+    <slot slot-index="14" class="bedslot" style="left:266px;top:289px"></slot>
+    <slot slot-index="15" class="bedslot" style="left:389.5px;top:289px"></slot>
+    <slot slot-index="16" class="railslot" style="left:519px;top:130px"></slot>
+    <slot slot-index="17" class="railslot" style="left:546px;top:130px"></slot>
+    <slot slot-index="18" class="railslot" style="left:573px;top:130px"></slot>
+    <slot slot-index="19" class="railslot upgrade first" style="left:521px;top:204px"></slot>
+    <slot slot-index="20" class="railslot upgrade last" style="left:539px;top:204px"></slot>
+  </container>
+</div>
+
+<script>
+/* =========================================================================
+   页面脚本：只做静态骨架 + 本地交互。
+   所有真实数据（床状态、进度、能量、缓存）由 Java 侧页面桥写入 DOM。
+   JS → Java 的契约走 #root 的 data-tab / data-sel / data-filter。
+   Rhino 环境：用 var + 普通 function，别用箭头函数/模板串/let。
+   ========================================================================= */
+function $(id){ return document.getElementById(id); }
+
+/* ---------- 16 张床卡（静态骨架） ---------- */
+function buildBeds(){
+  var host = $("beds");
+  if (host === null) return;
+  if (host.getElementsByClassName("bed").length > 0) return;
+  for (var i = 0; i < 16; i++){
+    var card = document.createElement("div");
+    card.className = "bed e";
+    card.setAttribute("id", "bed" + i);
+    card.setAttribute("data-i", "" + i);
+    card.setAttribute("data-state", "e");
+    var mark = document.createElement("span"); mark.className = "rail-mark"; card.appendChild(mark);
+    var r1 = document.createElement("div"); r1.className = "r1";
+    var icon = document.createElement("slot");
+    icon.className = "seedicon";
+    icon.setAttribute("id", "bedIcon" + i);
+    icon.setAttribute("interactive", "0");
+    icon.setAttribute("pointer", "0");
+    r1.appendChild(icon);
+    var nm = document.createElement("div"); nm.className = "nm";
+    var nb = document.createElement("b"); nb.setAttribute("id", "bedName" + i); nb.textContent = "空床";
+    nm.appendChild(nb); r1.appendChild(nm);
+    var no = document.createElement("span"); no.className = "no"; no.textContent = "" + (i + 1);
+    r1.appendChild(no);
+    card.appendChild(r1);
+    var r2 = document.createElement("div"); r2.className = "r2";
+    var pbar = document.createElement("div"); pbar.className = "pbar";
+    var fill = document.createElement("i"); fill.setAttribute("id", "bedBar" + i);
+    pbar.appendChild(fill); r2.appendChild(pbar);
+    var pct = document.createElement("span"); pct.className = "pct";
+    pct.setAttribute("id", "bedPct" + i); pct.textContent = "空床";
+    r2.appendChild(pct);
+    card.appendChild(r2);
+    host.appendChild(card);
+  }
+}
+
+/* ---------- 缓存格（虚拟只读展示格，Java 填内容） ---------- */
+function buildCache(){
+  var host = $("cacheGrid");
+  if (host === null) return;
+  if (host.getElementsByClassName("cg").length > 0) return;
+  for (var i = 0; i < 88; i++){
+    var c = document.createElement("slot");
+    c.className = "cg void";
+    c.setAttribute("id", "cache" + i);
+    c.setAttribute("interactive", "0");
+    c.setAttribute("pointer", "0");
+    host.appendChild(c);
+  }
+}
+
+/* ---------- 竖向分段量槽骨架 ---------- */
+function buildGauge(id){
+  var g = $(id);
+  if (g === null) return;
+  if (g.getElementsByClassName("seg").length > 0) return;
+  for (var i = 0; i < 20; i++){
+    var s = document.createElement("span");
+    s.className = "seg";
+    g.appendChild(s);
+  }
+  var ticks = [25, 50, 75];
+  for (var t = 0; t < ticks.length; t++){
+    var line = document.createElement("span");
+    line.className = "tick";
+    line.style.top = (100 - ticks[t]) + "%";
+    g.appendChild(line);
+  }
+}
+
+/* ---------- 页签 ---------- */
+function showTab(n){
+  var pages = document.querySelectorAll(".page");
+  for (var i = 0; i < pages.length; i++){
+    var on = pages[i].getAttribute("data-p") === "" + n;
+    pages[i].className = on ? "page on" : "page";
+  }
+  var tabs = document.querySelectorAll(".tab");
+  for (var j = 0; j < tabs.length; j++){
+    var act = tabs[j].getAttribute("data-t") === "" + n;
+    var mid = j > 0;
+    tabs[j].className = act ? (mid ? "tab mid active" : "tab active") : (mid ? "tab mid" : "tab");
+  }
+  $("root").setAttribute("data-tab", "" + n);
+}
+
+function bindTabs(){
+  var tabs = document.querySelectorAll(".tab");
+  for (var i = 0; i < tabs.length; i++){
+    (function (btn){
+      btn.addEventListener("click", function () {
+        showTab(parseInt(btn.getAttribute("data-t"), 10));
+      });
+    })(tabs[i]);
+  }
+}
+
+/* ---------- 筛选：读床卡的 data-state（由 Java 写） ---------- */
+function applyFilter(){
+  var root = $("root");
+  if (root === null) return;
+  var mode = root.getAttribute("data-filter");
+  if (mode === null || mode === "") mode = "all";
+  var cards = document.querySelectorAll(".bed");
+  for (var i = 0; i < cards.length; i++){
+    var st = cards[i].getAttribute("data-state");
+    var keep = (mode === "all")
+      || (mode === "grow"  && st === "g")
+      || (mode === "issue" && (st === "m" || st === "b" || st === "u"))
+      || (mode === "dead"  && st === "e");
+    if (keep) cards[i].classList.remove("hidden");
+    else cards[i].classList.add("hidden");
+  }
+}
+
+function bindFilters(){
+  var fs = document.querySelectorAll(".filters .f");
+  for (var i = 0; i < fs.length; i++){
+    (function (btn){
+      btn.addEventListener("click", function () {
+        var fs2 = document.querySelectorAll(".filters .f");
+        for (var k = 0; k < fs2.length; k++){
+          fs2[k].className = "f f-" + fs2[k].getAttribute("data-f");
+        }
+        btn.className = "f on f-" + btn.getAttribute("data-f");
+        $("root").setAttribute("data-filter", btn.getAttribute("data-f"));
+        applyFilter();
+      });
+    })(fs[i]);
+  }
+}
+
+/* ---------- 选中床 ---------- */
+function selectBed(i){
+  var cards = document.querySelectorAll(".bed");
+  for (var k = 0; k < cards.length; k++){
+    if (cards[k].getAttribute("data-i") === "" + i) cards[k].classList.add("sel");
+    else cards[k].classList.remove("sel");
+  }
+  $("root").setAttribute("data-sel", "" + i);
+}
+
+function bindBeds(){
+  var cards = document.querySelectorAll(".bed");
+  for (var i = 0; i < cards.length; i++){
+    (function (card){
+      card.addEventListener("click", function () {
+        selectBed(parseInt(card.getAttribute("data-i"), 10));
+      });
+    })(cards[i]);
+  }
+}
+
+/* ---------- 安装（refresh 会重建页面，每次都要重挂） ---------- */
+function install(){
+  buildBeds();
+  buildCache();
+  buildGauge("gaugeFE");
+  buildGauge("gaugeAE");
+  buildGauge("gaugeWA");
+  bindTabs();
+  bindFilters();
+  bindBeds();
+  function send(action){ $("root").setAttribute("data-act", action); }
+  $("swRun").addEventListener("click", function(){ send("run"); });
+  $("btnExport").addEventListener("click", function(){ send("export"); });
+  $("btnInventory").addEventListener("click", function(){ send("inventory"); });
+  var resetUntil = 0;
+  $("btnReset").addEventListener("click", function(){
+    if (Date.now() < resetUntil) {
+      send("reset");
+      resetUntil = 0;
+      $("btnReset").textContent = "重置批次";
+    } else {
+      resetUntil = Date.now() + 3000;
+      $("btnReset").textContent = "确认重置";
+      setTimeout(function(){
+        if (Date.now() >= resetUntil) $("btnReset").textContent = "重置批次";
+      }, 3010);
+    }
+  });
+  $("btnRetention").addEventListener("click", function () {
+    $("root").setAttribute("data-act", "retention");
+  });
+  showTab(0);
+  selectBed(0);
+  $("root").setAttribute("data-filter", "all");
+  applyFilter();
+  /* 床状态（data-state）由 Java 侧写入，筛选结果需要跟着变；
+     Java 无法直接调 JS，这里用低频轮询兜底（200ms 一次，只读属性 + 改 class）。 */
+  setInterval(applyFilter, 200);
+}
+document.addEventListener("DOMContentLoaded", install);
+</script>
+</body>
+</html>

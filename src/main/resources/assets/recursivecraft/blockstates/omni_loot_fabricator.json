@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "recursivecraft:block/omni_loot_fabricator" },
+    "facing=east": { "model": "recursivecraft:block/omni_loot_fabricator", "y": 90 },
+    "facing=south": { "model": "recursivecraft:block/omni_loot_fabricator", "y": 180 },
+    "facing=west": { "model": "recursivecraft:block/omni_loot_fabricator", "y": 270 }
+  }
+}

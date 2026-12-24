@@ -1,0 +1,35 @@
+{
+  "type": "advanced_ae:reaction",
+  "input_energy": 300000,
+  "input_fluid": {
+    "amount": 1000,
+    "ingredient": {
+      "fluid": "minecraft:water"
+    }
+  },
+  "input_items": [
+    {
+      "amount": 8,
+      "ingredient": {
+        "item": "recursivecraft:charged_moss_crystal"
+      }
+    },
+    {
+      "amount": 8,
+      "ingredient": {
+        "item": "recursivecraft:chipped_moss_mother_rock"
+      }
+    }
+  ],
+  "output": {
+    "#": 8,
+    "#t": "ae2:i",
+    "id": "recursivecraft:flawed_moss_mother_rock"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "advanced_ae"
+    }
+  ]
+}
